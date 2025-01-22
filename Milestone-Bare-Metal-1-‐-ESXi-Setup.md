@@ -100,13 +100,28 @@ Go ahead and log in, you should get to a screen like this
 
 ![{0FC22B7B-206C-4EE2-9B3F-62CF170E8AB4}](https://github.com/user-attachments/assets/19064880-7670-4f0a-a039-9639b694dea0)
 
+# Remove the IPMI interface connection
 
+I chose to leave it up for now as a backup.
 
+# Configure any secondary datastores available
 
+Go to the **Storage** tab on the left
 
+If you have any datastores other than **datastore1**, start by deleting them
 
+![{391D1C05-1B88-4378-9FBD-108090A9F7DD}](https://github.com/user-attachments/assets/1cc02357-de94-4364-97f8-b22a0ebc0d0a)
 
+Rename **datastore1** to **datastore1-super##**
 
+![{2A0758CC-F982-466F-A0F3-E51C773DA9AE}](https://github.com/user-attachments/assets/1ec2ff64-5e2c-454c-ad14-e7cf69b6c4f9)
 
+If you have a **second storage device**, Click **New datastore**
 
+![{C1CDC9C0-6B38-4555-9C89-991B3B2601CF}](https://github.com/user-attachments/assets/105aa77d-19c0-46a9-8cfe-68deaa2d78c4)
 
+Click **Next**
+
+It should automatically recognize the second device. Name it **datastore2-super##**
+
+![{349F49F9-3B18-46B1-BE87-ADB5949A026D}](https://github.com/user-attachments/assets/d026a9d3-cb60-4ec0-8e4a-e407d5985532)
