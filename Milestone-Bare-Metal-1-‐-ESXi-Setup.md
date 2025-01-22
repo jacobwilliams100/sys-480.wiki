@@ -132,5 +132,43 @@ Now, choose **Use full disk** and **VMFS 6** and click **Next**
 
 and **Finish**
 
+## Error caused by vestigial partitions on storage device
+
 ![{4E496E95-FBA7-4353-A649-FCA076C33CFB}](https://github.com/user-attachments/assets/82cd8647-3c9f-4795-911c-417d6efe8063)
+
+I encountered this error. I believed that vestigial data on the old installation was preventing me from formatting the drive, so I went in with **GParted** to format the disk first.
+
+![{27854BB5-EB68-4C01-ABB5-AE650EBE9277}](https://github.com/user-attachments/assets/7239d991-c921-4c7b-bc4d-4c2d0e290239)
+
+Be very careful with GParted because it is very easy to accidentally delete something important
+
+For more info, see [SYS350 - SuperMicro Decomission](https://github.com/jacobwilliams100/sys-350/wiki/SuperMicro-Decommission)
+
+Now trying to set up the second Datastore again...
+
+![{54E6C6D8-CF86-4CF3-96CE-D13AC778CB37}](https://github.com/user-attachments/assets/06ede905-2ed6-48d4-b181-1e4c91e02d57)
+
+It worked!
+
+# Create a virtual 480-WAN
+
+Go to the **Networking tab->Virtual Switches->Add standard virtual switch**
+
+* Name it **480-WAN**
+
+* Delete the uplink (we don't need it)
+
+* Click **Add**
+
+Then go to the **Port Groups** tab and click **Add port group**
+
+* Name it **480-WAN**
+
+* For **Virtual Switch** select **480-WAN**
+
+* Click **ADD**
+
+Your network is good-to-go for now
+
+# Deploy your cyber.local gateway system called 480-fw
 
