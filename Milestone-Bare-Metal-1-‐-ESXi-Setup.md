@@ -125,3 +125,12 @@ Click **Next**
 It should automatically recognize the second device. Name it **datastore2-super##**
 
 ![{349F49F9-3B18-46B1-BE87-ADB5949A026D}](https://github.com/user-attachments/assets/d026a9d3-cb60-4ec0-8e4a-e407d5985532)
+
+Now, choose **Use full disk** and **VMFS 6** and click **Next**
+
+![{DD923AF0-9FD9-49BE-94D6-1832537B0E56}](https://github.com/user-attachments/assets/efa1a95a-d411-4576-b667-716ddc49a29a)
+
+and **Finish**
+
+![{4E496E95-FBA7-4353-A649-FCA076C33CFB}](https://github.com/user-attachments/assets/82cd8647-3c9f-4795-911c-417d6efe8063)
+
