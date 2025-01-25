@@ -150,6 +150,24 @@ Now trying to set up the second Datastore again...
 
 It worked!
 
+## Creating Directory for .isos
+
+Now that datastore2 is properly configured, we will set up a designated location for disk images
+
+Go to **datastore2** and click **Datastore browser**
+
+![image](https://github.com/user-attachments/assets/31bc7cca-5f0d-4238-9c13-bb132e046fba)
+
+Click **Create Directory** and name it **isos**
+
+![image](https://github.com/user-attachments/assets/a651c5ce-60c1-4ddf-9d58-e39002971b4a)
+
+Then click **Upload** and select the **Xubuntu iso** and **VyOS** iso (may be found on the **Cyber X Drive**)
+
+![image](https://github.com/user-attachments/assets/f584a7b4-72d1-4e11-8a9e-7d0ee0c0efc0)
+
+We will need these for later.
+
 # Create a virtual 480-WAN
 
 Go to the **Networking tab->Virtual Switches->Add standard virtual switch**
@@ -172,3 +190,61 @@ Your network is good-to-go for now
 
 # Deploy your cyber.local gateway system called 480-fw
 
+We will be creating a VyOS Firewall
+
+Go to **Virtual Machines**->**Create /Register VM**
+
+![image](https://github.com/user-attachments/assets/4bf954d3-9c5e-4fe2-9643-e8fc914fa441)
+
+Name it *480-fw** and give it these settings:
+
+![image](https://github.com/user-attachments/assets/a1dff49c-f69f-4a2f-bff9-f2f304830e55)
+
+Leave storage default
+
+Give it:
+
+* 1GB RAM
+* 8GB Storage
+* Thin Provision
+* A second network adapter
+* Both Network Adapters on **VM WAN**
+* Datastore ISO file: the VYOS ISO you uploaded earlier
+
+![image](https://github.com/user-attachments/assets/c0b5e913-906a-4389-b2aa-ce98104a4212)
+
+![image](https://github.com/user-attachments/assets/6eb7e00c-b5d2-4988-b66c-9a05a5eabd51)
+
+then create it and **Power On** and open the console
+
+![image](https://github.com/user-attachments/assets/4894fdd3-eff1-4abb-83c0-fbe47628f45a)
+
+Log in with default vyos credentials
+
+![image](https://github.com/user-attachments/assets/9e01c32d-8f30-4950-919e-70877c386d82)
+
+Then install it with ```install image```
+
+![image](https://github.com/user-attachments/assets/3f6860d8-5856-4fe8-a4a6-8faf8f8d9d9b)
+
+Leave the options default when prompted, type Y at the end and let it run
+
+![image](https://github.com/user-attachments/assets/a5037f1d-6384-4d70-ace9-db2e358ee77a)
+
+Don't forget to ```reboot```once it completes
+
+Once it starts back up, log in and type ```configure``` then ```delete interfaces eth0 hw-id``` and ```delete interfaces eth1 hw-id```
+
+then ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/d479903b-d389-4593-b3dd-4154c51178a2)
+
+Then ```set interfaces eth0 address dhcp```
+
+then ```set service ssh listen-address 0.0.0.0```
+
+and ```commit``` and ```save``` again
+
+![image](https://github.com/user-attachments/assets/a83a1f52-136f-4189-8e51-7041e44dc2c0)
+
+then ```exit``` and ```poweroff```
