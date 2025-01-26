@@ -318,3 +318,16 @@ Choose whichever datastore you like
 
 ![image](https://github.com/user-attachments/assets/84ef47f6-38b4-4fd8-ab55-092d13d6cbb1)
 
+For Settings:
+* 2 vCPU
+* 4GB RAM
+* 30GB Storage
+* Thin Provision
+* Network Adapter: VM Network
+* CD/DVD Drive: datastore iso File, Xubuntu
+
+![image](https://github.com/user-attachments/assets/3a370d8a-ef31-408d-816b-60fccf2b9b2c)
+
+Next, and finish. Start it up.
+
+![image](https://github.com/user-attachments/assets/7ea8b560-d486-4543-b347-a27089c94865)
