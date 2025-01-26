@@ -248,3 +248,73 @@ and ```commit``` and ```save``` again
 ![image](https://github.com/user-attachments/assets/a83a1f52-136f-4189-8e51-7041e44dc2c0)
 
 then ```exit``` and ```poweroff```
+
+Back in ESXi, edit the settings for 480-fw and set the CD drive back to **Host Device**
+
+![image](https://github.com/user-attachments/assets/382614a9-49b3-4f35-858a-d1abee9d6ede)
+
+Then **Rclick 480-fw->Snapshots->Take Snapshot** and take an initial snapshot called **Base**
+
+![image](https://github.com/user-attachments/assets/68e511fb-eeb1-4746-a310-3c2ccf07f051)
+
+Now we can power it back on, and change the **Second Network Adapter** to **480-WAN**
+
+![image](https://github.com/user-attachments/assets/b861409e-84c2-4af2-945b-43cdbe4c480f)
+
+eth0 should now have a DHCP-assigned address. We need to change it to our assigned IPv4 address (pf-350x
+eth0 column in the spreadsheet)
+
+![image](https://github.com/user-attachments/assets/43bb533b-61b0-422c-b90a-8074b42c8d30)
+
+Do ```configure``` then ```delete interfaces ethernet eth0 address dhcp```
+
+and ``` set interfaces ethernet eth0 address 192.168.3.#/24```
+
+then ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/40c6ef4b-7fd0-4eb5-ba62-0f2b68dbaece)
+
+Then set the default gateway with ```set protocols static route 0.0.0.0/0 next-hop 192.168.3.250```
+
+set interface descriptions with ```set interfaces ethernet eth0 description CYBERLAB``` and ```set interfaces ethernet eth1 description 480-WAN```
+
+Then set the internal interface with ```set interfaces eth1 address 10.0.17.2/24```
+
+Designate the name server with ```set system name-server 192.168.4.4``` and ```set system name-server 192.168.4.5```
+
+Then configure DNS forwarding with ```set service dns forwarding listen-address 10.0.17.2``` 
+
+and ```set service dns forwarding allow-from 10.0.17.0/24```
+
+and ```set service dns forwarding system```
+
+![image](https://github.com/user-attachments/assets/4adc72f1-7be7-4348-b4ef-63dd0bfe7b28)
+
+And create the necessary NAT masquerade rule with ```set nat source rule 10 source address 10.0.17.0/24```
+
+and ```set nat source rule 10 outbound-interface eth0```
+
+and ```set nat source rule 10 translation address masquerade```
+
+![image](https://github.com/user-attachments/assets/8493c3d1-fdcb-4e75-9258-2b00221d955b)
+
+lastly, set the hostname with ```set system host-name 480-fw```
+
+don't forget to ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/3a967664-0466-454a-a126-9e66e5e98051)
+
+Test by pinging google.com
+
+![image](https://github.com/user-attachments/assets/8d533c1a-1717-4aea-9054-4b97b224805d)
+
+# Deploy a 480-WAN based virtual machine (xubuntu-wan)
+
+Once again, Go to **Virtual Machines->Create/Register VM** and this time name it **xubuntu-wan** and give it these settings:
+
+![image](https://github.com/user-attachments/assets/5b3d7a02-85d8-4985-bbe8-6127de50999c)
+
+Choose whichever datastore you like
+
+![image](https://github.com/user-attachments/assets/84ef47f6-38b4-4fd8-ab55-092d13d6cbb1)
+
