@@ -328,6 +328,54 @@ For Settings:
 
 ![image](https://github.com/user-attachments/assets/3a370d8a-ef31-408d-816b-60fccf2b9b2c)
 
-Next, and finish. Start it up.
-
 ![image](https://github.com/user-attachments/assets/7ea8b560-d486-4543-b347-a27089c94865)
+
+Next, and finish. Start it up. Start moving through the installation
+
+Leave it to miniamal, but keep download updates
+
+![image](https://github.com/user-attachments/assets/3f7700e2-b805-43fb-982c-71864e58c70c)
+
+May be a few minutes, restart at the end
+
+![image](https://github.com/user-attachments/assets/edcdb986-f308-4a1d-83ac-2ae7e987f1c5)
+
+Now we will stage the VM for replication, go ahead and log in.
+
+Staging is as simple as obtaining and running the script from the lab as root.
+
+![image](https://github.com/user-attachments/assets/e551a482-ffe2-4121-b184-35aba9be12d8)
+
+Once it finishes, ```shutdown```
+
+![image](https://github.com/user-attachments/assets/e984df28-9bbc-42f3-9f12-c953420d1c7d)
+
+Then edit the settings to set the CD/DVD back to **Host Device**
+
+![image](https://github.com/user-attachments/assets/e519a2cf-3a91-4cdd-a1ae-a3326468242e)
+
+Then take a **Base Snapshot**
+
+![image](https://github.com/user-attachments/assets/57266444-f7d1-4efb-bd4d-5357301aee5e)
+
+Then switch the **network adapter** to **480-WAN**
+
+![image](https://github.com/user-attachments/assets/b69d46a8-62f7-4766-ab02-70bc908d9f23)
+
+And turn it back on and log in.
+
+Give it a **static IP** (10.0.17.100/24) using ```nmtui```
+
+Add the gateway and DNS (10.0.17.2) while you are at it
+
+![image](https://github.com/user-attachments/assets/b8be0877-3f18-4b28-b4a1-8ef652c288cf)
+
+deactivate and reactivate for good measure
+
+Now, we can test the VM
+
+![image](https://github.com/user-attachments/assets/181c8132-6875-4ae7-a9bc-7ee1f5b5b0f0)
+
+# Reflection
+
+This was fairly straightforward as I had done most of this in SYS-350 already last semester. However, I encountered numerous issues early in the lab which impeded my progress. My SuperMicro server was not connectable and I could not figure out why, even after troubleshooting. After getting assigned a new SuperMicro server, things went much more smoothly. I hit a bit of a speedbump with some leftover files on one of my drives preventing it from being formatted, but I was able to resolve it with GParted. VyOS caused me a little bit of trouble as well, but I was able to fix my mistakes by using previous courses tech journals. Overall, I feel that I have built a solid environment, and I am looking forward to building off the knowledge I gained in SYS-350 and moving forward with future labs.
