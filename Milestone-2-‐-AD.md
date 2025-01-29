@@ -47,4 +47,41 @@ Open **Administrative PowerShell** and enter **sconfig**
 
 ![{54140039-3AC5-4E9A-99B9-C0DFF8E8A3D8}](https://github.com/user-attachments/assets/c6688902-07ec-4a43-8c6b-4574a500961d)
 
-**This may take a while** repeat the update process until there are no more updates
+**This may take a while** 
+
+After rebooting, repeat the update process until there are no more updates
+
+![{B5719B87-E2B5-4655-A0F7-DC603A69A485}](https://github.com/user-attachments/assets/d4baf872-6af6-44ff-bd59-0edb4b9a0152)
+
+Mine took **2** cycles
+
+## Install VMware tools
+
+Back in ESXi, go to VMs, Rclick winserv2019->Guest OS->Install VMWare Tools
+
+![{BCCC38C8-74F0-4360-9F26-38F6F87BE295}](https://github.com/user-attachments/assets/f82749dc-b2ec-4c1b-84ba-bbd0e6c23c0f)
+
+Then on Winserv2019, run **Setup64.exe**
+
+Typical is fine
+
+![{835C07F0-359C-458F-A1B9-18DCD32EE7EC}](https://github.com/user-attachments/assets/ba29af04-85b9-45d4-bed9-0cc2b2a141d7)
+
+Go ahead and restart once complete
+
+![{B0147792-294A-465A-8595-9DA012FC51E8}](https://github.com/user-attachments/assets/9472ae30-8585-4aeb-9a28-f4d2ecf7aa3b)
+
+## Sysprep script
+
+Open PowerShell, ```cd``` to the Downloads directory, and run ```wget -O windows-prep.ps1 https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1``` to download the sysprep script
+
+![{2B21F4C0-DB86-4676-8890-A48AB9173CBA}](https://github.com/user-attachments/assets/3099d6cb-bec4-4e33-b68b-46690236df2e)
+
+However, instead of running the script, we will just run each line individually in order, uncommenting and copy-pasting as we go.
+
+![image](https://github.com/user-attachments/assets/447cd67c-8328-4163-9f1d-b153cbb7f75e)
+
+When you get an error like this, restart, and resume at that command
+
+![{CB4A21BD-8904-4969-BA21-2FDD4AAAB628}](https://github.com/user-attachments/assets/983958f7-57fb-4956-abd5-087b4aeb4661)
+
