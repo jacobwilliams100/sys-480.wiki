@@ -186,5 +186,3 @@ Lastly, we will create a named domain admin account with:
 
 ```Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-admin"```
 
-![image](https://github.com/user-attachments/assets/67aad621-63d5-4c79-9365-878297cb5c29)
-
