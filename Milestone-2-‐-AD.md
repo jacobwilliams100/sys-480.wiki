@@ -130,3 +130,5 @@ And once it startbs back up, verify it was set up properly with ```Get-ADDomainC
 ![image](https://github.com/user-attachments/assets/dbbb98ce-f4e3-4769-b9a6-4191e0f655da)
 
 ![image](https://github.com/user-attachments/assets/62d63bed-c343-47c6-8096-716c53007d41)
+
+
