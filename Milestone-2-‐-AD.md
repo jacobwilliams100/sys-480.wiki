@@ -85,3 +85,26 @@ When you get an error like this, restart, and resume at that command
 
 ![{CB4A21BD-8904-4969-BA21-2FDD4AAAB628}](https://github.com/user-attachments/assets/983958f7-57fb-4956-abd5-087b4aeb4661)
 
+When it starts back up, it should now bring you to a login screen. That means it is done.
+
+![image](https://github.com/user-attachments/assets/97204bde-19be-4196-bb5a-1d07fbf5c0c9)
+
+Shut it down, remove the CD/DVD from the VM
+
+![image](https://github.com/user-attachments/assets/69cb74ff-226b-4efb-84ae-ef1b42725609)
+
+Then create a snapshot called "Base"
+
+![image](https://github.com/user-attachments/assets/25afd742-d506-4770-9634-b0235220dadd)
+
+## AD Setup
+
+Start winsrv2019 back up, and then set an administrator password, and log out
+
+Then open an SSH session from xubuntu-wan by opening a terminal and entering the command ```ssh Administrator@192.168.3.127```
+
+![image](https://github.com/user-attachments/assets/eafe64bf-8a95-4569-9eec-2d0ae1f41945)
+
+Change the adapter to 480-WAN
+
+![image](https://github.com/user-attachments/assets/8cb9500a-a397-467e-b464-04de6c0399a6)
