@@ -131,4 +131,60 @@ And once it startbs back up, verify it was set up properly with ```Get-ADDomainC
 
 ![image](https://github.com/user-attachments/assets/62d63bed-c343-47c6-8096-716c53007d41)
 
+### DNS
+
+Before we start adding records, we must add a reverse lookup zone with ```Add-DnsServerPrimaryZone -NetworkId 10.0.17.0/24 -ZoneFile "17.0.10.in-addr.arpa.dns"```
+
+Then we can add all the A records:
+
+```Add-DnsServerResourcRecordA -Name "vcenter" -ZoneName "jake.local" -IPv4Address "10.0.17.3"```
+```Add-DnsServerResourcRecordA -Name "480-fw" -ZoneName "jake.local" -IPv4Address "10.0.17.2"```
+```Add-DnsServerResourcRecordA -Name "xubuntu-wan" -ZoneName "jake.local" -IPv4Address "10.0.17.100"```
+
+Then the PTR records:
+
+```Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.jake.local"```
+```Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.jake.local"```
+```Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu-wan.jake.local"```
+```Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1.jake.local"```
+
+![image](https://github.com/user-attachments/assets/7dad8b2a-ca04-4fac-b15d-2f38d0000c72)
+
+### Remote Desktop
+
+Enable Remote Desktop with ```Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\' -Name 'fDenyTSConnections' -Value 0```
+
+Then you need to allow it through the firewall with ```Enable-NetFirewallRule -DisplayGroup "Remote Desktop"```
+
+![image](https://github.com/user-attachments/assets/3b8a0a48-0b87-41ce-890f-712deb8766c6)
+
+### DHCP
+
+Start by installing it with ```Install-WindowsFeature -Name DHCP -IncludeManagementTools```
+
+Create the scope with ```Add-DhcpServerV4Scope -Name "480-wan-dhcp" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0```
+
+Set the Router and DNS Server with:
+
+```Set-DhcpServerV4OptionValue -ScopeId 10.0.17.0 -Router 10.0.17.2```
+
+and
+
+```Set-DhcpServerV4OptionValue -ScopeId 10.0.17.0 -DnsServer 10.0.17.4```
+
+Activate with ```Set-DhcpServerv4Scope -ScopeId 10.0.17.0 -State Active``` and start the service with ```Start-Service -Name DHCPServer```
+
+![image](https://github.com/user-attachments/assets/5c8b5dcd-6fd0-4c73-a812-9ec68891ae4e)
+
+![image](https://github.com/user-attachments/assets/f92de82e-0140-440d-b9f3-963922bafb27)
+
+## Create a Named Domain Admin
+
+Lastly, we will create a named domain admin account with:
+
+```New-ADUser -Name "yourname-admin" -SamAccountName "yourname-admin" -UserPrincipalName "yourname-admin@yourname.local" -Path "CN=Users,DC=jake,DC=local" -AccountPassword (ConvertTo-SecureString "yourpassword" -AsPlainText -Force) -Enabled $true```
+
+```Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-admin"```
+
+![image](https://github.com/user-attachments/assets/67aad621-63d5-4c79-9365-878297cb5c29)
 
