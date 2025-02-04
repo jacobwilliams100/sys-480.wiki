@@ -99,12 +99,34 @@ Then create a snapshot called "Base"
 
 ## AD Setup
 
-Start winsrv2019 back up, and then set an administrator password, and log out
+Start winsrv2019 back up, and then set an administrator password, and change the network to 480-WAN
 
-Then open an SSH session from xubuntu-wan by opening a terminal and entering the command ```ssh Administrator@192.168.3.127```
+![image](https://github.com/user-attachments/assets/4bbbcd0e-e9e4-43a0-934c-a4b097c53d85)
 
-![image](https://github.com/user-attachments/assets/eafe64bf-8a95-4569-9eec-2d0ae1f41945)
+And give it the following IP Settings:
 
-Change the adapter to 480-WAN
+![image](https://github.com/user-attachments/assets/544ac4c0-9109-4133-9168-3d25022bd9bd)
 
-![image](https://github.com/user-attachments/assets/8cb9500a-a397-467e-b464-04de6c0399a6)
+From this point on, everything will be accomplished using SSH from xubuntu-wan. Open a session with ```ssh deployer@10.0.17.4``` (you should have set the password during sysprep
+
+![image](https://github.com/user-attachments/assets/800aa945-1dbf-44fd-ad68-2ba4352352c5)
+
+Change the hostname to "dc" with ```Rename-Computer -NewName "dc1" -Force -Restart
+
+![image](https://github.com/user-attachments/assets/b944b560-918e-4556-a04c-1c19e11b7dd2)
+
+It will disconnect while it restarts, give it a second and open a new session
+
+Then install Active Directory Domain Services with ```Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools```
+
+Then promote dc1 to Domain Controller and start your domain  (with DNS) with ```Install-ADDSForest -DomainName "yourname.local" -DomainNetbiosName "YOURNAME" -SafeModeAdministratorPassword (ConvertTo-SecureString "YourSecurePassword" -AsPlainText -Force) -Force -InstallDns```
+
+Then restart for good measure with ```Restart-Computer -Force```
+
+And once it startbs back up, verify it was set up properly with ```Get-ADDomainController```
+
+![image](https://github.com/user-attachments/assets/ad0b1ac0-1efc-4463-9835-b67cd5a8f0db)
+
+![image](https://github.com/user-attachments/assets/dbbb98ce-f4e3-4769-b9a6-4191e0f655da)
+
+![image](https://github.com/user-attachments/assets/62d63bed-c343-47c6-8096-716c53007d41)
