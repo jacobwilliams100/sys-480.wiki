@@ -178,7 +178,7 @@ Activate with ```Set-DhcpServerv4Scope -ScopeId 10.0.17.0 -State Active``` and s
 
 ![image](https://github.com/user-attachments/assets/f92de82e-0140-440d-b9f3-963922bafb27)
 
-## Create a Named Domain Admin
+### Create a Named Domain Admin
 
 Lastly, we will create a named domain admin account with:
 
