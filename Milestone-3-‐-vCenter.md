@@ -103,3 +103,7 @@ Next for everything else->Finish
 Give it a minute, and the list should populate with your VMs!
 
 ![image](https://github.com/user-attachments/assets/23ace06a-67f0-4fc0-ba05-ed04f3e4fdf5)
+
+## Reflection
+
+This was actually very easy and straightforward. I had a bit of trouble last time I did this in SYS-350, but thanks to my previous experience in that course, and the care I put in setting up DNS properly in [Milestone 2](https://github.com/jacobwilliams100/sys-480/wiki/Milestone-2-%E2%80%90-AD), it went very smoothly with no problems. Luckily this time, I have plenty of space and do not have to worry about overloading a 500GB hard drive. My vCenter installation appears to be stable so far, fingers crossed. I need to remember not to restart my vCenter appliance under any circumstances because that is when my vCenter issues started in 350.
