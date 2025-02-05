@@ -186,3 +186,6 @@ Lastly, we will create a named domain admin account with:
 
 ```Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-admin"```
 
+# Reflection
+
+This lab was a bit tedious, but nothing especially challenging. Ordinarily, I prefer to use the GUI for initial set up of an AD domain. I think this is the first time I (successfully) did a whole domain setup using only PowerShell, so that was a good learning experience. Everything appears to be working properly so far. I hope I don't run into issues down the road from something I configured wrong with DNS or DHCP using PowerShell.
