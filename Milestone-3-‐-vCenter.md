@@ -80,8 +80,6 @@ Enter the **IP of your ESXI host**
 
 ![image](https://github.com/user-attachments/assets/77c18821-9ab6-4003-8c10-d89a1c99b193)
 
-![image](https://github.com/user-attachments/assets/6948f0bb-6544-40e8-b231-e4c89a5ef223)
-
 Enter your ESXI login info
 
 ![image](https://github.com/user-attachments/assets/e35e48f7-5585-4676-8aa6-938f215e51c8)
