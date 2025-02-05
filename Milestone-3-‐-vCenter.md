@@ -83,3 +83,17 @@ Enter the **IP of your ESXI host**
 Enter your ESXI login info
 
 ![image](https://github.com/user-attachments/assets/e35e48f7-5585-4676-8aa6-938f215e51c8)
+
+It should automatically detect the VMs you have set up thus far! 
+
+![image](https://github.com/user-attachments/assets/3859470b-fd7f-4277-90f8-44ad6fb14f3c)
+
+Don't worry about the license for now
+
+![image](https://github.com/user-attachments/assets/2c603aa3-a890-425e-8ffe-0b8e5385941b)
+
+Next for everything else->Finish
+
+Give it a minute, and the list should populate with your VMs!
+
+![image](https://github.com/user-attachments/assets/23ace06a-67f0-4fc0-ba05-ed04f3e4fdf5)
