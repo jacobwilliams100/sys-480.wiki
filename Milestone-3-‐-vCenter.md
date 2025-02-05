@@ -1,5 +1,7 @@
 # Install vCenter
 
+## Prerequisites
+
 To start, the network interface must use ```10.0.17.4``` as its DNS server and have the ```yourname.local``` search domain
 
 Then make sure ```nslookup vcenter.yourname.local``` resolves properly
@@ -13,6 +15,8 @@ Lastly, make sure ESXi's clock is set to NTP
 and manually start the service
 
 ![image](https://github.com/user-attachments/assets/1804ed87-d54b-4b3f-9ca1-cba8e7afb9cb)
+
+## Starting the Installer
 
 Then, in the settings for **xubuntu-wan**, set the CD/DVD Drive to **Datastore ISO file->isos->VMWare-VSCA...**
 
@@ -59,6 +63,8 @@ and Finish
 Let the next step load...
 
 ![image](https://github.com/user-attachments/assets/cbe55ba8-a1f6-434f-9bc9-5b980cca76d3)
+
+## Interacting with vCenter Web Interface
 
 Once its finished, try logging in as **Administrator@vsphere.local**
 
