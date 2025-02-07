@@ -10,7 +10,7 @@ This brings you to the management interface. Login should be **root** if you hav
 
 Go to **Update** and tick the latest version, and click **Stage and Install**
 
-![image](https://github.com/user-attachments/assets/79c42b14-98f2-4aa0-a62f-d3b19e84cff2)
+![image](https://github.com/user-attachments/assets/a0410b5b-21e8-4c85-a993-d845c338cd0c)
 
 If you get a warning, **Ignore and Continue** 
 
