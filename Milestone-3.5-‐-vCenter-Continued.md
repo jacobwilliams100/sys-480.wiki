@@ -141,3 +141,7 @@ Once it is back up, try logging in with your **Domain Administrator** of your **
 ![image](https://github.com/user-attachments/assets/6e8f9955-430a-4aa4-b2fe-1dc282f59f1b)
 
 Include in your video a walk through of your techjournal
+
+# Reflection
+
+This step was moderately difficult. I did not expect to have so much difficulty updating vcenter, but update version **8.0.3.00300** kept ruining my vCenter installation, even after multiple tried of reinstalling vcenter and updating again. Instead, I went with **8.0.2.00400** which seems to work fine. I do not know why this version does not work. Maybe it has something to do with being an older SuperMicro unit, or it doesn't like the "Tiny" vcenter installation size. I will just keep using 8.0.2.00400 for now. Supringly, SSO setup was compeltely painless this time. My previous attempts at doing this have been arduous, fighting issues with clock synchronization and DNS records. Maybe I am improving at this, maybe I just got lucky this time. Regardless, I am looking forward to moving onto the next assignment, which diverges significantly from what I worked on in SYS-350.
