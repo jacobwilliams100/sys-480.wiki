@@ -111,6 +111,13 @@ Then go to **Users and Groups->Groups**
 
 and click **Administrators** then **EDIT**
 
+![image](https://github.com/user-attachments/assets/ef74b50b-c858-4ff9-8127-27836391b9b2)
+
 And Manually add **yourname.local\Domain Admins** to the Current Members of this group
 
 ![image](https://github.com/user-attachments/assets/5801ce33-4ac8-4811-8456-6887d02c812f)
+
+Lastly, restart your vcenter appliance again
+
+![image](https://github.com/user-attachments/assets/82243807-39b2-42fd-9e39-0f065461402f)
+
