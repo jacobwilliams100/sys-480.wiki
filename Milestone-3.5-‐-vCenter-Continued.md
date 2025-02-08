@@ -83,5 +83,18 @@ Click **vcenter.yourname.local->Actions->Assign License**
 
 **Summary page that shows active licensing**
 
+![image](https://github.com/user-attachments/assets/7024980e-95b9-4a64-93fd-4eb8f3b5f4dc)
 
-![image](https://github.com/user-attachments/assets/73c397d4-c101-4cd6-a42b-caafcc5a1ca5)
+# SSO Integration
+
+This part can be challenging. Start by making sure that your AD Server (DC01) and vCenter are synchronized to the same time
+
+![image](https://github.com/user-attachments/assets/8a4f549e-2f70-409c-9cfb-c9e8d9bca78a)
+
+Then in vCenter, Open the Sidebar, go to **Configuration->Identity Provider->Active Directory Domain->Join AD**
+
+![image](https://github.com/user-attachments/assets/72ece4ac-7d41-47ed-9e64-ac25c2c47e4b)
+
+Then reboot vcenter, but **use the management interface**
+
+![image](https://github.com/user-attachments/assets/5e5882aa-c921-4276-b6ff-1a707d9a7953)
