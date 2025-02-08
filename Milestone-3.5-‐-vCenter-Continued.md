@@ -98,3 +98,19 @@ Then in vCenter, Open the Sidebar, go to **Configuration->Identity Provider->Act
 Then reboot vcenter, but **use the management interface**
 
 ![image](https://github.com/user-attachments/assets/5e5882aa-c921-4276-b6ff-1a707d9a7953)
+
+vCenter will be unusable for a few minutes, just wait like 5 minutes and come back, log back in (as Administrator@vsphere.local)
+
+Go back to **Administration->Single Sign On->Configuration**
+
+Add (yourname).local as an **Identity Source**
+
+![image](https://github.com/user-attachments/assets/64bcebbb-65fa-4ad7-95f7-02a73982320f)
+
+Then go to **Users and Groups->Groups**
+
+and click **Administrators** then **EDIT**
+
+And Manually add **yourname.local\Domain Admins** to the Current Members of this group
+
+![image](https://github.com/user-attachments/assets/5801ce33-4ac8-4811-8456-6887d02c812f)
