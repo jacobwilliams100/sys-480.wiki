@@ -8,9 +8,11 @@ This brings you to the management interface. Login should be **root** if you hav
 
 Go to **Update** and **leave the default option ticked** and click **Stage and Install**
 
-** In my setup, updating vcenter to **
+![image](https://github.com/user-attachments/assets/addd6c7a-4436-43db-990b-6fbd6562b711)
 
-![image](https://github.com/user-attachments/assets/a0410b5b-21e8-4c85-a993-d845c338cd0c)
+**In my setup, updating vcenter to version 8.0.3.00300 irrecoverably ruined my vcenter installation! BE CAREFUL!!**
+
+
 
 
 
