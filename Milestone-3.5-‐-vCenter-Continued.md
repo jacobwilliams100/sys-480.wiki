@@ -52,5 +52,19 @@ It should detect the existing VMs on your ESXi
 
 Next for everything else, Finish
 
-# License vCenter and superX:
+# License vCenter and vSphere:
+
+### For Vcenter...
+
+**Rclick esxi->Assign License**
+
+![image](https://github.com/user-attachments/assets/d37d7949-6bc7-49ae-acd5-fe986e68ecf1)
+
+Click **New License** and enter your **provided license**
+
+Name it whatever.
+
+![image](https://github.com/user-attachments/assets/8c7bbb23-d6aa-45bc-8f1d-ac6e06d05786)
+
+### For SuperX...
 
