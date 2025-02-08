@@ -54,17 +54,34 @@ Next for everything else, Finish
 
 # License vCenter and vSphere:
 
-### For Vcenter...
+### For VSphere...
 
 **Rclick esxi->Assign License**
 
 ![image](https://github.com/user-attachments/assets/d37d7949-6bc7-49ae-acd5-fe986e68ecf1)
 
-Click **New License** and enter your **provided license**
+Click **New License** and enter your **Provided License**
 
 Name it whatever.
 
 ![image](https://github.com/user-attachments/assets/8c7bbb23-d6aa-45bc-8f1d-ac6e06d05786)
 
-### For SuperX...
+### For vCenter...
 
+Click **vcenter.yourname.local->Actions->Assign License**
+
+**New License**->Enter your **Provided License**
+
+![image](https://github.com/user-attachments/assets/967576be-54ee-4eb3-8bf7-54ba3b0c2d55)
+
+
+## Deliverable 1.  Provide Screenshots that show:
+
+**Your current vCenter summary page including version (your’s should show an 8.X version that proves you completed an update)**
+
+![image](https://github.com/user-attachments/assets/87dccc04-2d3c-4fdd-870d-5a33d66f6283)
+
+**Summary page that shows active licensing**
+
+
+![image](https://github.com/user-attachments/assets/73c397d4-c101-4cd6-a42b-caafcc5a1ca5)
