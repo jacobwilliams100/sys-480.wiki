@@ -121,3 +121,23 @@ Lastly, restart your vcenter appliance again
 
 ![image](https://github.com/user-attachments/assets/82243807-39b2-42fd-9e39-0f065461402f)
 
+Once it is back up, try logging in with your **Domain Administrator** of your **yourname.local** domain
+
+![image](https://github.com/user-attachments/assets/f3ce5676-ea16-4a57-a837-852072b6ef95)
+
+
+## Deliverable 2:
+
+**Shows you are signed into a named administrator ([yourname-adm@yourname.local](mailto:yourname-adm@yourname.local)) and show me your AD connection and identity provider. Upload this video in your text submission or provide a link to your video hosted on google drive or github.**
+
+![image](https://github.com/user-attachments/assets/69d14ce9-d974-4695-aaed-ee115af71f11)
+
+![image](https://github.com/user-attachments/assets/82a8d0db-f693-44a2-a592-179a24545b11)
+
+![image](https://github.com/user-attachments/assets/8ae3b94a-0c04-4fe3-a3fb-ec537cdbd5c3)
+
+**Show your current updated version**
+
+![image](https://github.com/user-attachments/assets/6e8f9955-430a-4aa4-b2fe-1dc282f59f1b)
+
+Include in your video a walk through of your techjournal
