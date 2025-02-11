@@ -128,6 +128,6 @@ Give it:
 * 2GB RAM
 * 20GB storage (THIN PROVISION)
 * 480-WAN Network
-* CD/DVD Drive: Ubuntu Server iso (you will need to upload it if its not on there yet)
+* CD/DVD Drive: Ubuntu Server iso (you will need to upload it if its not on there yet, just pick the most recent LTS server)
 
 ![image](https://github.com/user-attachments/assets/73228e52-39aa-4313-94de-d394430da52d)
