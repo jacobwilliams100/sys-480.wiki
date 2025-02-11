@@ -7,9 +7,13 @@ We need these to use PowerCLI. Run the following commands:
 ### Ansible:
 
 ```sudo apt install sshpass python3-paramiko git```
+
 ```sudo apt-add-repository ppa:ansible/ansible```
+
 ```sudo apt update```
+
 ```sudo apt install ansible```
+
 ```ansible --version```
 
 The last command will confirm whether you installed ansible properly
@@ -76,3 +80,22 @@ Then define a new variable for your vmware host: ```$vmhost=Get-VMHost -Name "es
 Then define another variable for your datatore: ```$ds = Get-DataStore -Name "datastore1-super10"
 
 ![image](https://github.com/user-attachments/assets/9b143828-7ff4-4f78-ab6a-840ce7f8190b)
+
+Then another variable for the linked clone with "{0}.linked" -f $vm.name
+
+![image](https://github.com/user-attachments/assets/a51fce81-644a-4260-a081-9a010f824ff7)
+
+Then set up the linked clone with: ```$linkedvm = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds```
+
+And make a new VM from that linked clone with: ```$newvm = New-VM -Name "server.2019.gui.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds```
+
+![image](https://github.com/user-attachments/assets/ff78e0ce-0167-4ec7-8fd6-95b9f63fd2d1)
+
+And create a new "Base" snapshot with ```$newvm | New-Snapshot -Name "Base"```
+
+![image](https://github.com/user-attachments/assets/4e24da7d-e9ce-4f75-a5b8-a21a937af21f)
+
+Lastly , we can get rid of ```winsrv2019.linked```. Do ```$linkedvm | Remove-VM```
+
+![image](https://github.com/user-attachments/assets/f14be79d-4489-4574-824d-596d05a27651)
+
