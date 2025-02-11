@@ -1,4 +1,4 @@
-# Powershell, PowerCLI, and a Clone
+# 4.2: Powershell, PowerCLI, and a Clone
 
 Ansible and PowerCLI Dependencies
 
@@ -99,5 +99,35 @@ Lastly , we can get rid of ```winsrv2019.linked```. Do ```$linkedvm | Remove-VM`
 
 ![image](https://github.com/user-attachments/assets/f14be79d-4489-4574-824d-596d05a27651)
 
-Then we will repeat the steps for the VYOS and Ubuntu base VMs.
 
+
+
+# 4.3: Ubuntu Server Base VM and Linked Clone
+
+We will start by creating a new VM, an **Ubuntu Server**
+
+**Rclick ESXI->New Virtual Machine** and "Create a new virtual machine"
+
+![image](https://github.com/user-attachments/assets/79f1220d-45eb-49c5-9420-60fe592a169a)
+
+Call it **ubuntu.server.base**
+
+![image](https://github.com/user-attachments/assets/5cd346f1-46fa-4e7e-a8ff-5fe78b98ff82)
+
+Put it on **datastore1**
+
+![image](https://github.com/user-attachments/assets/da105118-1391-4e6c-8ffb-338b6beb1720)
+
+Make sure to select **Ubuntu Linux (64-Bit)**
+
+![image](https://github.com/user-attachments/assets/98566f13-9289-4708-ac82-292e8ac78784)
+
+Give it:
+
+* 2 vCPU
+* 2GB RAM
+* 20GB storage (THIN PROVISION)
+* 480-WAN Network
+* CD/DVD Drive: Ubuntu Server iso (you will need to upload it if its not on there yet)
+
+![image](https://github.com/user-attachments/assets/73228e52-39aa-4313-94de-d394430da52d)
