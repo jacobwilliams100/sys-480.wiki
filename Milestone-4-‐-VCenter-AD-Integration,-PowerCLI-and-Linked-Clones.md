@@ -1,4 +1,4 @@
-# 4.2
+# Powershell, PowerCLI, and a Clone
 
 Ansible and PowerCLI Dependencies
 
@@ -98,4 +98,6 @@ And create a new "Base" snapshot with ```$newvm | New-Snapshot -Name "Base"```
 Lastly , we can get rid of ```winsrv2019.linked```. Do ```$linkedvm | Remove-VM```
 
 ![image](https://github.com/user-attachments/assets/f14be79d-4489-4574-824d-596d05a27651)
+
+Then we will repeat the steps for the VYOS and Ubuntu base VMs.
 
