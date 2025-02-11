@@ -55,7 +55,7 @@ Then finish installing the PowerCLI dependencies with:
 
 ```Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false```
 
-# Connecting to vCenter
+## Connecting to vCenter
 
 Start powershell with ```pwsh``` if you aren't already in
 
@@ -65,7 +65,7 @@ Then pull a list of VMs with ```Get-VM```
 
 ![image](https://github.com/user-attachments/assets/ac5a7be1-2eaa-433c-af5a-3101fc51ac59)
 
-# Extracting Base Snapshots from VMs
+## Extracting Base Snapshots from VMs
 
 To start, define a VM (let's start with DC1) with ```$vm = Get-VM -Name winsrv2019```
 
