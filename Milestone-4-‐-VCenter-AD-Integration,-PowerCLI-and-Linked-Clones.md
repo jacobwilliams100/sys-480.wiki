@@ -59,7 +59,7 @@ Then finish installing the PowerCLI dependencies with:
 
 Start powershell with ```pwsh``` if you aren't already in
 
-Then enter ```$vcenter-"vcenter.(yourname).local"``` to connect to your vcenter instance
+Then enter ```$vcenter="vcenter.(yourname).local"``` and ```Connect-VIServer -Server $vcenter``` to connect to your vcenter instance
 
 Then pull a list of VMs with ```Get-VM```
 
@@ -73,15 +73,15 @@ To start, define a VM (let's start with DC1) with ```$vm = Get-VM -Name winsrv20
 
 Then we establish a new variable to grab the snapshot with ```$snapshot = Get-Snapshot -VM $vm -Name "Base"```
 
-Then define a new variable for your vmware host: ```$vmhost=Get-VMHost -Name "esxi.yourname.local"
+Then define a new variable for your vmware host: ```$vmhost=Get-VMHost -Name "esxi.yourname.local"```
 
 ![image](https://github.com/user-attachments/assets/a6abb385-ff2a-471e-b3fc-d6e3f8f49b4a)
 
-Then define another variable for your datatore: ```$ds = Get-DataStore -Name "datastore1-super10"
+Then define another variable for your datatore: ```$ds = Get-DataStore -Name "datastore1-super10"```
 
 ![image](https://github.com/user-attachments/assets/9b143828-7ff4-4f78-ab6a-840ce7f8190b)
 
-Then another variable for the linked clone with "{0}.linked" -f $vm.name
+Then another variable for the linked clone with ```$linkedClone = "{0}.linked" -f $vm.name```
 
 ![image](https://github.com/user-attachments/assets/a51fce81-644a-4260-a081-9a010f824ff7)
 
@@ -188,7 +188,7 @@ and
 
 Define a new variable for the VM with ```$vm = Get-VM -Name "ubuntu.server.base"```
 
-Like last time, define the ESXi host with ```$vmhost = Get-VMHost -Name "esxi.yourname.local"
+Like last time, define the ESXi host with ```$vmhost = Get-VMHost -Name "esxi.yourname.local"```
 
 Again, define the datastore with ```$ds = Get-DataStore -Name "datastore1-superX"```
 
