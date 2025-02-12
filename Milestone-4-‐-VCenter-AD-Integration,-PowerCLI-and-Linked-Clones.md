@@ -112,7 +112,7 @@ We will start by creating a new VM, an **Ubuntu Server**
 
 Call it **ubuntu.server.base**
 
-![image](https://github.com/user-attachments/assets/5cd346f1-46fa-4e7e-a8ff-5fe78b98ff82)
+![image](https://github.com/user-attachments/assets/de9cbc87-08c7-4335-ba1e-864b372f99c4)
 
 Put it on **datastore1**
 
@@ -130,4 +130,38 @@ Give it:
 * 480-WAN Network
 * CD/DVD Drive: Ubuntu Server iso (you will need to upload it if its not on there yet, just pick the most recent LTS server)
 
-![image](https://github.com/user-attachments/assets/73228e52-39aa-4313-94de-d394430da52d)
+![image](https://github.com/user-attachments/assets/7d848a56-e963-4bb7-98e5-263c9c1d75ad)
+
+Then Power it up, and begin running through the install with default options
+
+Turn on DHCP
+
+![image](https://github.com/user-attachments/assets/3039bd81-b5c3-46ba-ae48-362b68bf929f)
+
+Update to the new installer
+
+![image](https://github.com/user-attachments/assets/455e19cb-1acf-4454-85d3-269e1f42a677)
+
+Create a new rangeuser sudo user
+
+![image](https://github.com/user-attachments/assets/1cbeb605-447b-46fd-8ad0-becd18f4161e)
+
+Install OpenSSH server
+
+![image](https://github.com/user-attachments/assets/19e07ec8-556f-4070-a9db-360673ee6633)
+
+Once it finishes installing, log in and run these commands to disable IPV6:
+
+```sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1```
+
+```sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1```
+
+```sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1```
+
+![image](https://github.com/user-attachments/assets/1d03120a-58c6-4039-a12f-f1fb8413c9f3)
+
+Lastly, run the sysprep script available here:
+
+https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
+
+![image](https://github.com/user-attachments/assets/4c4eea60-7962-4bf0-ba5d-ef411001af73)
