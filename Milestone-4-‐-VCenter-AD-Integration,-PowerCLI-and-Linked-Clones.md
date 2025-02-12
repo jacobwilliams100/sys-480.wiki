@@ -170,6 +170,68 @@ Then you can ```shutdown now``` and take a new snapshot called **Base**
 
 ![image](https://github.com/user-attachments/assets/66c35c31-e099-4375-8c12-e77b6eb362a9)
 
+### Automated Script
+
+Then I created an automated script for this, [4point2.ps1](https://github.com/jacobwilliams100/sys-480/blob/main/4point2.ps1)
+
+```
+# Drafted with assistance from ChatGPT
+# Hardcoded variable for vcenter.jake.local because it is our only server.
+$vserver = "vcenter.jake.local"
+
+# Connect to vCenter
+Connect-VIServer -Server $vserver
+
+# List all VMs
+$allVMs = Get-VM
+$allVMNames = $allVMs | Select-Object -ExpandProperty Name
+
+Write-Host "Available VMs:"
+$allVMNames | ForEach-Object { Write-Host "$($_)" }
+
+# Prompts uset to select one
+$vmName = Read-Host "Enter the name of the Source VM for full clone"
+
+# Ensure the VM exists in the list
+if ($allVMNames -contains $vmName) {
+    # Prompt for Snapshot name and Full Clone VM name after selecting the source VM
+    $snapshotName = Read-Host "Enter the Snapshot name"
+    $fullCloneName = Read-Host "Enter the name for the Full Clone VM"
+
+    # Get the source VM and snapshot from user prompt
+    $vm = Get-VM -Name $vmName
+    $snapshot = Get-Snapshot -VM $vm -Name $snapshotName
+
+    # Hardcoded ESXi host and datastore (just easier for now)
+    $vmhost = Get-VMHost -Name "esxi.jake.local"
+    $ds = Get-Datastore -Name "datastore1-super10"
+
+    # Check if the ESXi host is connected.
+    if ($vmhost.ConnectionState -ne 'Connected') {
+        Write-Host "Host is not connected. Please try again"
+    }
+
+    # Create a linked clone
+    $linkedName = "$vmName.linked"
+    $linkedVM = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+
+    # Create a full clone from the linked clone
+    $newVM = New-VM -Name $fullCloneName -VM $linkedVM -VMHost $vmhost -Datastore $ds
+
+    # Create a snapshot on the new VM
+    $newVM | New-Snapshot -Name "Base"
+
+    # Remove the temporary linked clone
+    $linkedVM | Remove-VM -Confirm:$false
+
+    # Disconnect from vCenter
+    Disconnect-VIServer -Confirm:$false
+} else {
+    Write-Host "The VM name entered is not valid. Exiting script."
+    Disconnect-VIServer -Confirm:$false
+}
+```
+
 # Linked Clone
 
 Now we will create a linked clone of **ubuntu.server.base**
@@ -202,3 +264,60 @@ And finally, set up the linked clone with:
 
 ![{DEB4E4EF-DD0B-47E8-ADE0-CF868DD515F3}](https://github.com/user-attachments/assets/ff87df46-cb3a-4cb9-b669-b07eef9bc0b5)
 
+### Automated Script
+
+Then I created another automated script to do this part, [4point3.ps1](https://github.com/jacobwilliams100/sys-480/blob/main/4point3.ps1)
+
+```
+# Drafted with assistance from ChatGPT
+# Hardcoded variable for vcenter.jake.local because it is our only server.
+$vserver = "vcenter.jake.local"
+
+# Connect to vCenter
+Connect-VIServer -Server $vserver
+
+# List all VMs and prompt user to select one
+$allVMs = Get-VM
+$allVMNames = $allVMs | Select-Object -ExpandProperty Name
+
+Write-Host "Available VMs:"
+$allVMNames | ForEach-Object { Write-Host "$($_)" }
+
+$vmName = Read-Host "Enter the name of the Source VM for linked clone"
+
+# Ensure the VM exists in the list
+if ($allVMNames -contains $vmName) {
+    # Prompt for Snapshot name and Linked Clone VM name after selecting the source VM
+    $snapshotName = Read-Host "Enter the Snapshot name"
+    $linkedclone = Read-Host "Enter the name for the Linked Clone VM"
+
+    # Get the source VM and snapshot
+    $vm = Get-VM -Name $vmName
+    $snapshot = Get-Snapshot -VM $vm -Name $snapshotName
+
+    # Hardcoded ESXi host and datastore (just easier for now)
+    $vmhost = Get-VMHost -Name "esxi.jake.local"
+    $ds = Get-Datastore -Name "datastore1-super10"
+
+    # Check if the ESXi host is connected
+    if ($vmhost.ConnectionState -ne 'Connected') {
+        Write-Host "Host is not connected. Please try again."
+    }
+
+    # Create a linked clone
+    $linkedVM = New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+
+    # Create a snapshot on the new VM
+    $linkedVM | New-Snapshot -Name "Base"
+
+    # Disconnect from vCenter
+    Disconnect-VIServer -Confirm:$false
+} else {
+    Write-Host "The VM name entered is not valid. Exiting script."
+    Disconnect-VIServer -Confirm:$false
+}
+```
+
+# Reflection
+
+This lab was a lot of work, but I did not run into any significant difficulties. The work I put in to set up DNS, DHCP, and vcenter correctly has been paying off, as my environment is continuing to function smoothly. We did something similar to this lab in SYS-350 with Pyvmomi, which was honestly way harder and much more cumbersome. I like that I can write PowerShell Scripts without a clunky environment like VSC. They can be written in NotepadQQ/nano/etc on the fly. I am looking forward to adding to my scripts in future labs, enhancing functionality over time. 
