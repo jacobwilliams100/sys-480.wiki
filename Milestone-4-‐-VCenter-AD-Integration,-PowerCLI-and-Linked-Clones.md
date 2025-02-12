@@ -169,3 +169,36 @@ https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms
 Then you can ```shutdown now``` and take a new snapshot called **Base**
 
 ![image](https://github.com/user-attachments/assets/66c35c31-e099-4375-8c12-e77b6eb362a9)
+
+# Linked Clone
+
+Now we will create a linked clone of **ubuntu.server.base**
+
+Back on **xubuntu-wan**, open ```pwsh```again
+
+Start by connecting to vcenter again with:
+
+```$vcenter="vcenter.yourname.local"```
+
+and
+
+```Connect-VIServer -Server $vcenter```
+
+![{DDBB01B1-18E5-4C5D-89C8-EFCA6744DC85}](https://github.com/user-attachments/assets/40c59a88-2440-4795-ab00-cc22360bb952)
+
+Define a new variable for the VM with ```$vm = Get-VM -Name "ubuntu.server.base"```
+
+Like last time, define the ESXi host with ```$vmhost = Get-VMHost -Name "esxi.yourname.local"
+
+Again, define the datastore with ```$ds = Get-DataStore -Name "datastore1-superX"```
+
+Defined the linked clone name with ```$linkedclone="awx"```
+
+Define the Base snapshot with ```$snapshot = Get-Snapshot -VM $vm -Name "Base"```
+
+And finally, set up the linked clone with:
+
+```$linkedvm = New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds```
+
+![{DEB4E4EF-DD0B-47E8-ADE0-CF868DD515F3}](https://github.com/user-attachments/assets/ff87df46-cb3a-4cb9-b669-b07eef9bc0b5)
+
