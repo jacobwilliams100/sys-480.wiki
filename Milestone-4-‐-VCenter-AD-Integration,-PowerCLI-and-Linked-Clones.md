@@ -165,3 +165,7 @@ Lastly, run the sysprep script available here:
 https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
 
 ![image](https://github.com/user-attachments/assets/4c4eea60-7962-4bf0-ba5d-ef411001af73)
+
+Then you can ```shutdown now``` and take a new snapshot called **Base**
+
+![image](https://github.com/user-attachments/assets/66c35c31-e099-4375-8c12-e77b6eb362a9)
