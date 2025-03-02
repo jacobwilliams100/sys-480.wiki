@@ -37,7 +37,7 @@ from your powershell environment, in the terminal screen, change directory to mo
 
 Then in ```Microsoft.VSCode_profile.ps1``` add this line:
 
-```$env:PSModulePath = $env:PSModulePath + ":(modules path)"
+```$env:PSModulePath = $env:PSModulePath + ":(modules path)"```
 
 ![image](https://github.com/user-attachments/assets/e5919f95-b0c6-4443-bd11-665c27f64365)
 
