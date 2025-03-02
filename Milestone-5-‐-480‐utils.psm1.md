@@ -30,7 +30,6 @@ Go ahead and install the PowerShell extension
 
 ![image](https://github.com/user-attachments/assets/50907d6f-eac9-4573-a4f0-dddcef4797db)
 
-
 ## Profile Adjustment
 
 from your powershell environment, in the terminal screen, change directory to modules and enter ```$profile``` then ```code $profile```
@@ -44,6 +43,12 @@ Then in ```Microsoft.VSCode_profile.ps1``` add this line:
 Save, close VSCode, and reopen from the GUI menu
 
 When you get back in, import the module with ```Import-Module '480-utils' -Force```
+
+# 480-utils
+
+Now we can go ahead and begin the assignment
+
+
 
 # Version Control
 
