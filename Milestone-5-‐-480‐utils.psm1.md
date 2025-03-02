@@ -47,8 +47,10 @@ When you get back in, import the module with ```Import-Module '480-utils' -Force
 
 # Version Control
 
-Once you are done with the file click **Version Control** and **Publish to GitHub**
+I was having some very strange issues with Git and VSCode, so I had to resort to uploading the programs manually.
 
-![image](https://github.com/user-attachments/assets/015e977c-94e3-44f6-ac70-657bd3f742b4)
+![image](https://github.com/user-attachments/assets/6e43a9f6-d8b6-4401-b108-ee096f3d2620)
 
-You will be prompted to log in
+![image](https://github.com/user-attachments/assets/4d92fb8e-d823-4da0-98ef-e0d312f189b3)
+
+# Reflection
