@@ -45,3 +45,10 @@ Save, close VSCode, and reopen from the GUI menu
 
 When you get back in, import the module with ```Import-Module '480-utils' -Force```
 
+# Version Control
+
+Once you are done with the file click **Version Control** and **Publish to GitHub**
+
+![image](https://github.com/user-attachments/assets/015e977c-94e3-44f6-ac70-657bd3f742b4)
+
+You will be prompted to log in
