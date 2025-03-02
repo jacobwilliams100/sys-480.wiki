@@ -30,7 +30,7 @@ Go ahead and install the PowerShell extension
 
 ![image](https://github.com/user-attachments/assets/50907d6f-eac9-4573-a4f0-dddcef4797db)
 
-## Profile Adjustment
+# Profile Adjustment
 
 from your powershell environment, in the terminal screen, change directory to modules and enter ```$profile``` then ```code $profile```
 
@@ -46,8 +46,32 @@ When you get back in, import the module with ```Import-Module '480-utils' -Force
 
 # 480-utils
 
-Now we can go ahead and begin the assignment
+Now we can go ahead and begin the assignment. The end result will consist of four files:
 
+## 480-utils.psd1
+
+This is created by the New-ModuleManifest command, basically just gives some details about the module such as authorship, dependencies. For now, we don't really have to worry about this much after creation.
+
+![image](https://github.com/user-attachments/assets/daf3d14a-0bd1-4b41-80f5-3fd8c6b85fad)
+
+## 480driver.ps1
+
+This is the program that the user runs directly. It loads the modules from 480-utils.psm1 and the values from 480.json. The user interacts with this file to call functions from 480-utils.psd1, sending values from 480.json
+
+![image](https://github.com/user-attachments/assets/dd152de6-4ef6-4923-862d-99b16d3986ae)
+
+
+## 480.json
+
+This json file contains static values we want to set to make this easier, so we don't have to manually enter things like the vcenter address, or the datastore name. 480driver.ps1 takes values from here passes them to the functions in 480-utils.psm1.
+
+![image](https://github.com/user-attachments/assets/3f4180c5-7a07-4df9-9284-254d59ff4d37)
+
+## 480-utils.psm1
+
+This contains the list of functions that 480driver.ps1 may call. The function isn't really designed to work on its own, but contains the bulk of the program.
+
+![image](https://github.com/user-attachments/assets/6c28863c-05c9-460a-941f-6c42f3552b32)
 
 
 # Version Control
