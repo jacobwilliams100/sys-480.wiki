@@ -9,7 +9,51 @@ I added several functions to [480-utils.psm1](https://github.com/jacobwilliams10
 
 Then I modified [480driver.ps1](https://github.com/jacobwilliams100/sys-480/blob/main/480-utils/480driver.ps1) to add options to call these functions.
 
+## Example Usage:
+
+Creation of of New Network (vSwitch and Port Group)
+
+![image](https://github.com/user-attachments/assets/6d02f489-ca84-443b-be0e-d3b554caca6c)
+
+![image](https://github.com/user-attachments/assets/b478f3cd-f216-483c-8f58-057805c7f3b8)
+
+Getting network details of VM:
+
+![image](https://github.com/user-attachments/assets/e65925d0-5ae4-4172-a91f-cb685e2b15b3)
+
 # 6.2 BlueX-fw and More Utility Functions
+
+We use the cloning feature (from [Milestone 5](https://github.com/jacobwilliams100/sys-480/wiki/Milestone-5-%E2%80%90-480%E2%80%90utils.psm1)to create a new linked clone of the vyos base image called blue1-fw
+
+![image](https://github.com/user-attachments/assets/f698a10e-9cb8-4ad4-9d2f-b80c2dd6aeef)
+
+![image](https://github.com/user-attachments/assets/93faaa3c-8227-44d5-acf1-78c9e2e21fa1)
+
+![image](https://github.com/user-attachments/assets/2088387b-59ac-41ab-9b20-de8640c0da66)
+
+Them we create another utility function in 480-utils to allow the user to stop or start a VM (Handle-VMPower, Start-480VM, Stop-480VM).
+
+And one more, that sets a virtual machine network adapter to the network of the user's choice (Handle-SetNetwork, Set-Network).
+
+## Example Usage
+
+Starting a VM
+
+![image](https://github.com/user-attachments/assets/13ecd285-6f81-4329-83e4-dc5605766a5f)
+
+Gracefully Stopping a VM
+
+![image](https://github.com/user-attachments/assets/f2eea4a2-659f-4303-b3ff-4ad4f6c47d9b)
+
+Forcefully Stopping a VM
+
+![image](https://github.com/user-attachments/assets/43aa53bc-3d21-4406-a5bd-bdbd113cd659)
+
+Setting a Network Adapter
+
+![image](https://github.com/user-attachments/assets/86dc4da3-9235-4f15-8adf-c0127bf10173)
+
+![image](https://github.com/user-attachments/assets/383f3031-b9bf-475a-b4b8-077363f4bb8a)
 
 # 6.3 Ansible Ping
 
@@ -57,6 +101,8 @@ Then do a test ping to it! Do:
 ```ansible vyos -m ping -i blue10-fw.txt --user vyos --ask-pass```
 
 ![image](https://github.com/user-attachments/assets/880cb5ef-d2ce-4f40-abe0-7312d926f3e3)
+
+It will tell you if it is successful.
 
 # 6.4 Vyos Configurations
 
