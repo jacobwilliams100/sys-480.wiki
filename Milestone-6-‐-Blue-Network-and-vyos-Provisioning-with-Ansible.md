@@ -134,3 +134,6 @@ Lastly wait a few minutes for it to set itself up, then we can use the Get VM/MA
 
 ![image](https://github.com/user-attachments/assets/268e03e5-0814-44cd-8646-d1179a829ff8)
 
+# Reflection
+
+This assignment was one of the most challenging I have done for this degree. The four new functions were fairly straightforward to implement, but took a significant amount of time, much of it spent on debugging. After setting these up, using them to clone, power-on, and network-configure the blue10-fw box was very easy. Ansible setup presented a few challenges, such as accidentally doubling all the lines in my .ansible.cfg file, preventing me from using it properly. The most difficult part by far was figuring out how to get my Playbook, Inventory, and Jinja2 template to work properly together. I had to synchronize the names of the variables, and remove the /24 from some of the configuration lines because it was double applying and causing my configuration to fail to load. Lastly, even after spending significant effort troubleshooting, I could not get the encrypted/hashed password function to work correctly, and I had to resort to sending the new password over in plaintext. However, this successfully applied the new password.
