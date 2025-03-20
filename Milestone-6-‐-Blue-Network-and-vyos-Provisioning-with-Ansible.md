@@ -114,11 +114,11 @@ To deploy VyOS configuration from Xubuntu-WAN to blue10-fw, I replicated the ste
 
 This required the creation of two new files:
 
-**config.boot.j2** a Jinja2 template for storing the structure of the VyOS configuration, loading IP address placeholders, etc from the inventory, **blue10-fw.txt**
+[config.boot.j2](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/config.boot.j2) a Jinja2 template for storing the structure of the VyOS configuration, loading IP address placeholders, etc from the inventory, **blue10-fw.txt**
 
-**vyos-config.yml** an Ansible inventory file for defining an ansible play to be run on blue10-fw
+[vyos-config.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/inventories/vyos-config.yml) an Ansible playbook file for defining an ansible play to be run on blue10-fw
 
-Lastly, a few modifications were made to finalize **blue10-fw.txt** to work with config.boot.j2 properly.
+Lastly, a few modifications were made to finalize[blue10-fw.txt](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/blue10-fw.txt) to work with config.boot.j2 properly.
 
 ![image](https://github.com/user-attachments/assets/a938507a-8f21-4413-b55a-2d2d30901d03)
 
