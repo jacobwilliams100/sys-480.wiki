@@ -110,3 +110,27 @@ Before proceeding, power-down blue10-fw and take a snapshot
 
 ![image](https://github.com/user-attachments/assets/ee9645bd-9e2b-4460-ab36-60a183e0cb99)
 
+To deploy VyOS configuration from Xubuntu-WAN to blue10-fw, I replicated the steps from Devin's video first, then changed elements where they didn't work.
+
+This required the creation of two new files:
+
+**config.boot.j2** a Jinja2 template for storing the structure of the VyOS configuration, loading IP address placeholders, etc from the inventory, **blue10-fw.txt**
+
+**vyos-config.yml** an Ansible inventory file for defining an ansible play to be run on blue10-fw
+
+Lastly, a few modifications were made to finalize **blue10-fw.txt** to work with config.boot.j2 properly.
+
+![image](https://github.com/user-attachments/assets/a938507a-8f21-4413-b55a-2d2d30901d03)
+
+Lastly, once it is all ready, we can run the playbook with ```ansible-playbook -i ansible/blue10-fw.txt --user vyos --ask-pass ansible/inventories/vyos-config.yml``` (context will depend on directory structure, username, etc)
+
+Also, make sure it is on before running the command
+
+![image](https://github.com/user-attachments/assets/a7410db9-4e1a-4c80-8c37-66bee5fef813)
+
+This screenshot indicates a successful run!
+
+Lastly wait a few minutes for it to set itself up, then we can use the Get VM/MAC function to confirm that it ran correctly.
+
+![image](https://github.com/user-attachments/assets/268e03e5-0814-44cd-8646-d1179a829ff8)
+
