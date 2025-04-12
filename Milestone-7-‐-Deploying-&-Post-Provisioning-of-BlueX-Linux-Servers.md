@@ -17,3 +17,43 @@ Then create a new VM from the image:
 ![image](https://github.com/user-attachments/assets/cf8a9a61-715e-4bde-957f-75b6404ab639)
 
 Power-On and begin the install process.
+
+![image](https://github.com/user-attachments/assets/c3d248e1-4efe-4fe1-b725-1223786b0a38)
+
+![image](https://github.com/user-attachments/assets/df4c90bb-5863-433c-87b2-6ab9f7f98376)
+
+Once its back on, create a user account with ```adduser deployer```
+
+set password with ```passwd deployer```
+
+and make it a sudoer with ```usermod -aG wheel deployer```
+
+![image](https://github.com/user-attachments/assets/5a3c4f75-3bd3-462b-806f-46850ec974e1)
+
+Then follow these steps to run the sealer script as root:
+
+```dnf install wget```
+```wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh```
+```sudo chmod +x rhel-sealer.sh```
+```./rhel-sealer.sh```
+
+Then do ```shutdown now``` and after power off, take a snapshot named ```Base```
+
+![image](https://github.com/user-attachments/assets/062240b1-54da-4366-82aa-b2c7cfff4745)
+
+## 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
+
+## Static Route
+
+Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE network. IP space (10.0.5.0/24) is routed to the fw-blue1's eth0 interface. To do this, open the console and do:
+
+```configure```
+```set protocols static route 10.0.5.0/24 next-hop 10.0.17.200```
+```commit```
+```save```
+
+![image](https://github.com/user-attachments/assets/3a7acaf7-04fd-4889-93d9-acaa9af4dd04)
+
+## Using an ansible playbook, create the DHCP pool on fw-blue1
+
+Start by setting up the new inventory file,
