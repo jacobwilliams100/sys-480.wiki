@@ -106,3 +106,28 @@ Power them on, and they should automatically grab an IP 10.0.5.75-125 (if done c
 
 # 7.3 Post Provisioning Rocky-1-3 with Ansible
 
+More or less, we will be repeating the provisioning setup but with Rocky.1-3 instead of blue10-fw. The process is the same, but the details are very different. This will require a new inventory, ```linux.yml``` with details from all three hosts, including starting IP, new static IP, hostname, adapter name, domain, nameserver, gateway, netmask, ansible user, and SSH key.
+
+![image](https://github.com/user-attachments/assets/4837abce-c523-42cb-a2e5-689b1c35909b)
+
+To get the SSH key, you will need to generate it by opening a new terminal and typing ```ssh-keygen``` then outputting it to the terminal with ```cat /home/(user)/.ssh/id_rsa.pub```
+
+![image](https://github.com/user-attachments/assets/d2716697-5ac9-4a79-a840-e4cf9e63f413)
+
+Then, a new playbook is created to handle the post-provisioning itself, ```rocky-playbook.yml```. It will pass values from ```linux.yml```
+
+![image](https://github.com/user-attachments/assets/0efbcd89-b5e2-4b80-857e-73139233869b)
+
+It will handle the following tasks:
+
+* create .ssh directory
+* create authorized keys file
+* copy over SSH key
+* create drop-in entry in /etc/sudoers.d/480
+* set hostname
+* add hostname to hosts file
+* run nmcli, configuring...
+** static ipv4
+** gateway
+** DNS
+* restart the VM
