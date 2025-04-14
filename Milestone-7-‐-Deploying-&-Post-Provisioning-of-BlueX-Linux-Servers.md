@@ -131,3 +131,15 @@ It will handle the following tasks:
   * gateway
   * DNS
 * restart the VM
+
+Successful run of the playbook should look like this:
+
+![image](https://github.com/user-attachments/assets/581ac9d4-7c23-4e09-a589-cc7d7ee5d2af)
+
+![image](https://github.com/user-attachments/assets/9f8c1428-ff06-4b60-bc97-e5ffa22d001f)
+
+## 7.4  Post Provisioning Ubuntu 1-2 with Ansible
+
+More or less, we will be doing the same thing as **7.3** but with Ubuntu Server instead of Rocky.
+
+
