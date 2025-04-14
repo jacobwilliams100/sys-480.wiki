@@ -86,5 +86,20 @@ A result like this means it's probably good.
 
 ## Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
 
+This should be easy, assuming your 480-utils script works properly.
 
+![image](https://github.com/user-attachments/assets/2c25c798-49df-4890-b3b2-ccf1c4bfc498)
 
+![image](https://github.com/user-attachments/assets/0f2b4b8b-1dd2-4c48-8d19-45b60869d5de)
+
+Do this step three times to create rocky.1, rocky.2, and rocky.3.
+
+![image](https://github.com/user-attachments/assets/4467855c-b8a6-4cfd-944f-ab4d1fbb7e80)
+
+Power them on, and they should automatically grab an IP 10.0.5.75-125 (if done correctly)
+
+![image](https://github.com/user-attachments/assets/2d158ec3-a993-407f-9ce0-cb7cc0fe013c)
+
+![image](https://github.com/user-attachments/assets/097b93b8-f3ac-4773-a40a-67502f776720)
+
+![image](https://github.com/user-attachments/assets/c7ca05bd-f27b-46c4-8ea0-d4f8910034fc)
