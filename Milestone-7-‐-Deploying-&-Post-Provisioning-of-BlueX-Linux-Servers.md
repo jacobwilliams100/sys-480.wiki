@@ -142,4 +142,8 @@ Successful run of the playbook should look like this:
 
 More or less, we will be doing the same thing as **7.3** but with Ubuntu Server instead of Rocky.
 
+Creating ubuntu.1 and ubuntu.2
 
+![image](https://github.com/user-attachments/assets/2731887d-2f9a-4eb1-b398-c42b28083fcc)
+
+![image](https://github.com/user-attachments/assets/d125a367-57ae-4429-a978-fd1f4c12e305)
