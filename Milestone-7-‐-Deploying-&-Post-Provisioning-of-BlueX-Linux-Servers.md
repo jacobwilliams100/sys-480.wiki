@@ -127,7 +127,7 @@ It will handle the following tasks:
 * set hostname
 * add hostname to hosts file
 * run nmcli, configuring...
- * static ipv4
- * gateway
- * DNS
+  * static ipv4
+  * gateway
+  * DNS
 * restart the VM
