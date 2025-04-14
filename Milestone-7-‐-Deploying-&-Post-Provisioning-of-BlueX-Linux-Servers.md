@@ -100,6 +100,9 @@ Power them on, and they should automatically grab an IP 10.0.5.75-125 (if done c
 
 ![image](https://github.com/user-attachments/assets/2d158ec3-a993-407f-9ce0-cb7cc0fe013c)
 
-![image](https://github.com/user-attachments/assets/097b93b8-f3ac-4773-a40a-67502f776720)
+![image](https://github.com/user-attachments/assets/092c65e9-307c-424b-8828-05249a31f414)
 
 ![image](https://github.com/user-attachments/assets/c7ca05bd-f27b-46c4-8ea0-d4f8910034fc)
+
+# 7.3 Post Provisioning Rocky-1-3 with Ansible
+
