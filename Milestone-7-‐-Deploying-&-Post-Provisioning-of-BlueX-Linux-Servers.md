@@ -56,4 +56,29 @@ Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE n
 
 ## Using an ansible playbook, create the DHCP pool on fw-blue1
 
-Start by setting up the new inventory file,
+Start by setting up the new inventory YAML file, replacing the old .txt file.
+
+**blue10-fw-vars.yml**
+
+![image](https://github.com/user-attachments/assets/aed95634-f185-4aeb-9ae4-3bc7beea1281)
+
+It includes many new variables necessary for setting up DHCP on **blue10-fw**
+
+Then, a new playbook for the commands for setting up DHCP on **blue10-fw**, called **vyos-blue.yml** which loads values from **blue10-vars.yml**
+
+![image](https://github.com/user-attachments/assets/3225c694-66b1-4a33-9f9c-69c6032fee10)
+
+```show-service``` BEFORE RUNNING ```vyos-blue.yml```
+
+![image](https://github.com/user-attachments/assets/aed846e4-10fc-4b5a-9cf8-edf4cacf7857)
+
+running ```vyos-blue.yml```
+
+![image](https://github.com/user-attachments/assets/1b0c53d4-d990-4976-949c-e89920991132)
+
+A result like this means it's probably good.
+
+![image](https://github.com/user-attachments/assets/06238272-29b5-4bcc-88ca-f86efd569963)
+
+```show-service``` AFTER RUNNING ```vyos-blue.yml```
+
