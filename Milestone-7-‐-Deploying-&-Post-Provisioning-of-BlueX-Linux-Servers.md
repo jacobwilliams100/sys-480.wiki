@@ -62,7 +62,7 @@ Start by setting up the new inventory YAML file, replacing the old .txt file.
 
 ![image](https://github.com/user-attachments/assets/aed95634-f185-4aeb-9ae4-3bc7beea1281)
 
-It includes many new variables necessary for setting up DHCP on **blue10-fw**
+It includes some new variables necessary for setting up DHCP on **blue10-fw** including dhcp nameserver, and shared network name
 
 Then, a new playbook for the commands for setting up DHCP on **blue10-fw**, called **vyos-blue.yml** which loads values from **blue10-vars.yml**
 
@@ -81,4 +81,10 @@ A result like this means it's probably good.
 ![image](https://github.com/user-attachments/assets/06238272-29b5-4bcc-88ca-f86efd569963)
 
 ```show-service``` AFTER RUNNING ```vyos-blue.yml```
+
+![image](https://github.com/user-attachments/assets/05b740c5-9cb5-4302-ac73-d71e154a05eb)
+
+## Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
+
+
 
