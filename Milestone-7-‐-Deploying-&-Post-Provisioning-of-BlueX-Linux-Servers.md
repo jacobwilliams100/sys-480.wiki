@@ -41,7 +41,7 @@ Then do ```shutdown now``` and after power off, take a snapshot named ```Base```
 
 ![image](https://github.com/user-attachments/assets/062240b1-54da-4366-82aa-b2c7cfff4745)
 
-# 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
+## 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
 
 ## Static Route
 
@@ -138,7 +138,7 @@ Successful run of the playbook should look like this:
 
 ![image](https://github.com/user-attachments/assets/9f8c1428-ff06-4b60-bc97-e5ffa22d001f)
 
-# 7.4  Post Provisioning Ubuntu 1-2 with Ansible
+## 7.4  Post Provisioning Ubuntu 1-2 with Ansible
 
 More or less, we will be doing the same thing as **7.3** but with Ubuntu Server instead of Rocky.
 
@@ -168,4 +168,4 @@ Successful run of the playbook should look like this:
 
 # Reflection
 
-This milestone was significantly more difficult than I thought it would be. I encountered 
+This milestone was significantly more difficult than I thought it would be. I encountered significant challenges with all three post-provisionings. For VyOS, the ```set service dhcp-server global-parameters 'local-address {{ lan_ip }};'``` line took a long time to get right due to a misplaced apostrophe. For Rocky, I could not get it to retain the changed hostname after reboot; it turns out Linux does not like dots in hostnames because they are mostly used for FQDNs. For Ubuntu, the netplan section caused a great deal of aggravation. First, it would mess up the formatting when transferred, which I fixed by storing the netplan as a j2 file. My biggest issue with Ansible is that it often does not give useful feedback on why an action is failing. I kept finding my self entering the console to troubleshoot things like netplans and hostnames simply because I could get better debug information there. In spite of everything, this lab definitely helped me improve my Ansible skills, and I feel more prepared to tackle large-scale Ansible projects.
