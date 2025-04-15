@@ -41,7 +41,7 @@ Then do ```shutdown now``` and after power off, take a snapshot named ```Base```
 
 ![image](https://github.com/user-attachments/assets/062240b1-54da-4366-82aa-b2c7cfff4745)
 
-## 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
+# 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
 
 ## Static Route
 
@@ -138,7 +138,7 @@ Successful run of the playbook should look like this:
 
 ![image](https://github.com/user-attachments/assets/9f8c1428-ff06-4b60-bc97-e5ffa22d001f)
 
-## 7.4  Post Provisioning Ubuntu 1-2 with Ansible
+# 7.4  Post Provisioning Ubuntu 1-2 with Ansible
 
 More or less, we will be doing the same thing as **7.3** but with Ubuntu Server instead of Rocky.
 
