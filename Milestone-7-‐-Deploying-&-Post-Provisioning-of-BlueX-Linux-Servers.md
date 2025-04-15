@@ -33,8 +33,11 @@ and make it a sudoer with ```usermod -aG wheel deployer```
 Then follow these steps to run the sealer script as root:
 
 ```dnf install wget```
+
 ```wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh```
+
 ```sudo chmod +x rhel-sealer.sh```
+
 ```./rhel-sealer.sh```
 
 Then do ```shutdown now``` and after power off, take a snapshot named ```Base```
@@ -48,8 +51,11 @@ Then do ```shutdown now``` and after power off, take a snapshot named ```Base```
 Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE network. IP space (10.0.5.0/24) is routed to the fw-blue1's eth0 interface. To do this, open the console and do:
 
 ```configure```
+
 ```set protocols static route 10.0.5.0/24 next-hop 10.0.17.200```
+
 ```commit```
+
 ```save```
 
 ![image](https://github.com/user-attachments/assets/3a7acaf7-04fd-4889-93d9-acaa9af4dd04)
@@ -58,13 +64,13 @@ Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE n
 
 Start by setting up the new inventory YAML file, replacing the old .txt file.
 
-**blue10-fw-vars.yml**
+[blue10-fw-vars.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/inventories/blue10-fw-vars.yml)
 
 ![image](https://github.com/user-attachments/assets/aed95634-f185-4aeb-9ae4-3bc7beea1281)
 
-It includes some new variables necessary for setting up DHCP on **blue10-fw** including dhcp nameserver, and shared network name
+It includes some new variables necessary for setting up DHCP on **blue10-fw** including dhcp nameserver, and shared network name.
 
-Then, a new playbook for the commands for setting up DHCP on **blue10-fw**, called **vyos-blue.yml** which loads values from **blue10-vars.yml**
+Then, a new playbook for the commands for setting up DHCP on **blue10-fw**, called [vyos-blue.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/vyos-blue.yml) which loads values from **blue10-vars.yml**
 
 ![image](https://github.com/user-attachments/assets/3225c694-66b1-4a33-9f9c-69c6032fee10)
 
@@ -106,7 +112,7 @@ Power them on, and they should automatically grab an IP 10.0.5.75-125 (if done c
 
 # 7.3 Post Provisioning Rocky-1-3 with Ansible
 
-More or less, we will be repeating the provisioning setup but with Rocky.1-3 instead of blue10-fw. The process is the same, but the details are very different. This will require a new inventory, ```linux.yml``` with details from all three hosts, including starting IP, new static IP, hostname, adapter name, domain, nameserver, gateway, netmask, ansible user, and SSH key.
+More or less, we will be repeating the provisioning setup but with Rocky.1-3 instead of blue10-fw. The process is the same, but the details are very different. This will require a new inventory, [linux.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/inventories/linux.yml) with details from all three hosts, including starting IP, new static IP, hostname, adapter name, domain, nameserver, gateway, netmask, ansible user, and SSH key.
 
 ![image](https://github.com/user-attachments/assets/4837abce-c523-42cb-a2e5-689b1c35909b)
 
@@ -114,7 +120,7 @@ To get the SSH key, you will need to generate it by opening a new terminal and t
 
 ![image](https://github.com/user-attachments/assets/d2716697-5ac9-4a79-a840-e4cf9e63f413)
 
-Then, a new playbook is created to handle the post-provisioning itself, ```rocky-playbook.yml```. It will pass values from ```linux.yml```
+Then, a new playbook is created to handle the post-provisioning itself, [rocky-playbook.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/rocky-playbook.yml). It will pass values from ```linux.yml```
 
 ![image](https://github.com/user-attachments/assets/0efbcd89-b5e2-4b80-857e-73139233869b)
 
@@ -148,15 +154,15 @@ Creating ubuntu.1 and ubuntu.2
 
 ![image](https://github.com/user-attachments/assets/d125a367-57ae-4429-a978-fd1f4c12e305)
 
-To keep things compartmentalized and simple, I decided to create a new inventory file, **ubuntu.yml** to store variables about the ubuntu configurations, even though many of them are shared with the **linux.yml** inventory used for rocky.
+To keep things compartmentalized and simple, I decided to create a new inventory file, [ubuntu.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/inventories/ubuntu.yml) to store variables about the ubuntu configurations, even though many of them are shared with the **linux.yml** inventory used for rocky.
 
 ![image](https://github.com/user-attachments/assets/cd7ca606-f191-42d8-add5-29d951d18212)
 
-I also created a new playbook for provisioning the ubuntu VMs and applying these variables, **ubuntu-playbook.yml**. I created it by starting with rocky-playbook.yml and modifying the things that didn't work. 
+I also created a new playbook for provisioning the ubuntu VMs and applying these variables, [ubuntu-playbook.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/ubuntu-playbook.yml). I created it by starting with ```rocky-playbook.yml``` and modifying the things that didn't work. 
 
 ![image](https://github.com/user-attachments/assets/118ee82d-3e59-4f45-8540-444f71dd9f53)
 
-Due to the many difficulties I had getting netplan configured properly, I introduced one more file for this section, **netplan.j2**, a Jinja2 template (Ansible's template module) to create a netplan file that automatically configures itself to the desired variables for the target computer.
+Due to the many difficulties I had getting netplan configured properly, I introduced one more file for this section, [netplan.j2](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/netplan.j2), a Jinja2 template (Ansible's template module) to create a netplan file that automatically configures itself to the desired variables for the target computer.
 
 ![image](https://github.com/user-attachments/assets/e17d136f-a0da-4c58-8359-c20a8c4d5a9a)
 
