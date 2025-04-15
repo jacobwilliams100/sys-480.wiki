@@ -147,3 +147,25 @@ Creating ubuntu.1 and ubuntu.2
 ![image](https://github.com/user-attachments/assets/2731887d-2f9a-4eb1-b398-c42b28083fcc)
 
 ![image](https://github.com/user-attachments/assets/d125a367-57ae-4429-a978-fd1f4c12e305)
+
+To keep things compartmentalized and simple, I decided to create a new inventory file, **ubuntu.yml** to store variables about the ubuntu configurations, even though many of them are shared with the **linux.yml** inventory used for rocky.
+
+![image](https://github.com/user-attachments/assets/cd7ca606-f191-42d8-add5-29d951d18212)
+
+I also created a new playbook for provisioning the ubuntu VMs and applying these variables, **ubuntu-playbook.yml**. I created it by starting with rocky-playbook.yml and modifying the things that didn't work. 
+
+![image](https://github.com/user-attachments/assets/118ee82d-3e59-4f45-8540-444f71dd9f53)
+
+Due to the many difficulties I had getting netplan configured properly, I introduced one more file for this section, **netplan.j2**, a Jinja2 template (Ansible's template module) to create a netplan file that automatically configures itself to the desired variables for the target computer.
+
+![image](https://github.com/user-attachments/assets/e17d136f-a0da-4c58-8359-c20a8c4d5a9a)
+
+Successful run of the playbook should look like this:
+
+![image](https://github.com/user-attachments/assets/a83fec03-fbb1-4c42-abeb-4f72a47bae6e)
+
+![image](https://github.com/user-attachments/assets/86bd4ae1-e05d-4f39-bab4-46210d46f624)
+
+# Reflection
+
+This milestone was significantly more difficult than I thought it would be. I encountered 
