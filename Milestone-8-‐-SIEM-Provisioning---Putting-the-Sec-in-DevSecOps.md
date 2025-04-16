@@ -32,6 +32,10 @@ Both of these stages deploy variables defined in the new inventory file for this
 
 ![image](https://github.com/user-attachments/assets/612c8a38-1ff2-416e-8f91-73c3ce4a3310)
 
+Running the two stages of the playbook resulted in the Wazuh SIEM server going up.
+
+
+
 Then, using 480-utils, I spun up a quick temporary clone of xubuntu.base called ```wazuh-gui-tester``` simply to access the Wazuh web interface using a graphical web browser.
 
 ![image](https://github.com/user-attachments/assets/f4b6a0a9-2ad2-4374-93f6-ea3fd390828b)
