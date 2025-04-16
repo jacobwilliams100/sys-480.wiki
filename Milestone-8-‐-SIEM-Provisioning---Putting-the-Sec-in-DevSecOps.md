@@ -42,9 +42,11 @@ Then, using 480-utils, I spun up a quick temporary clone of xubuntu.base called 
 
 ![image](https://github.com/user-attachments/assets/f4b6a0a9-2ad2-4374-93f6-ea3fd390828b)
 
-
+Once this is set up, connect to the Wazuh server's IP over HTTPS: https:10.0.5.20
 
 ![{EFC7C420-D658-456C-85E6-DCFD5355B7AF}](https://github.com/user-attachments/assets/d2a3b0a6-22c6-4027-8d24-a17ea7cf8040)
+
+The first logon will look like this, just wait for it.
 
 ![{E0502B2F-782C-42A5-A439-E0E21F3570B2}](https://github.com/user-attachments/assets/f223863d-e1a9-496e-9609-201e45aaa7e2)
 
