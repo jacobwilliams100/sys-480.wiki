@@ -40,12 +40,14 @@ Then, using 480-utils, I spun up a quick temporary clone of xubuntu.base called 
 
 ![image](https://github.com/user-attachments/assets/f4b6a0a9-2ad2-4374-93f6-ea3fd390828b)
 
+![{EFC7C420-D658-456C-85E6-DCFD5355B7AF}](https://github.com/user-attachments/assets/d2a3b0a6-22c6-4027-8d24-a17ea7cf8040)
 
-
-Both of these
+![{E0502B2F-782C-42A5-A439-E0E21F3570B2}](https://github.com/user-attachments/assets/f223863d-e1a9-496e-9609-201e45aaa7e2)
 
 ![image](https://github.com/user-attachments/assets/2273b80d-a41b-41b5-a06b-946f12ea10ff)
 
 ![image](https://github.com/user-attachments/assets/f8f55302-9a8a-4695-9faf-f7dff4bf0bb6)
 
+![{51B29F7E-6BB1-49F6-A2EA-6B1C12716C7D}](https://github.com/user-attachments/assets/1b4536f8-32cd-4abb-8726-3d82ca290ab3)
 
+![{CB42FF28-318A-4AC9-A3A3-9A186A34221B}](https://github.com/user-attachments/assets/fd6711c6-dbcd-40ca-ae4a-9c88cf8fac3c)
