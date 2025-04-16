@@ -50,10 +50,22 @@ The first logon will look like this, just wait for it.
 
 ![{E0502B2F-782C-42A5-A439-E0E21F3570B2}](https://github.com/user-attachments/assets/f223863d-e1a9-496e-9609-201e45aaa7e2)
 
+# Deploying Wazuh Agents
+
+Go to Agents->Deploy, and choose the options for the target system's OS, the wazuh server's IP address (10.0.5.20 in this case), default group is fine. It will dynamically generate commands for setting up the Wazuh agent on the target system. This is what it looks like for the Rocky VMs:
+
 ![image](https://github.com/user-attachments/assets/2273b80d-a41b-41b5-a06b-946f12ea10ff)
 
 ![image](https://github.com/user-attachments/assets/f8f55302-9a8a-4695-9faf-f7dff4bf0bb6)
 
+This is what it looks like for Ubuntu VMs:
+
 ![{51B29F7E-6BB1-49F6-A2EA-6B1C12716C7D}](https://github.com/user-attachments/assets/1b4536f8-32cd-4abb-8726-3d82ca290ab3)
 
 ![{CB42FF28-318A-4AC9-A3A3-9A186A34221B}](https://github.com/user-attachments/assets/fd6711c6-dbcd-40ca-ae4a-9c88cf8fac3c)
+
+We use these commands to craft another playbook, [wazuh-agent-playbook.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/wazuh-agent-playbook.yml)
+
+Essentially, we just run these commands through the ```ansible.builtin.shell```. In this case, the most straightforward approach ended up being the best.
+
+![image](https://github.com/user-attachments/assets/4e4d6ac7-1ff0-4fef-bdf9-852798ce3493)
