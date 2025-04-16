@@ -16,17 +16,17 @@ I started by using my 480-utils function to create a new server, ```Ubuntu-wazuh
 
 # Provisioning Wazuh Server
 
-Early on, I made the decision that the Wazuh SIEM server needed to be provisioned from the ubuntu.server.base image in two stages. The reason for this is something I discovered in [Milestone 7]. If you change a VM's IP address while Ansible is running, the loss of the old address results in the Ansible connection being cutoff, without any immediate ability to reconnect. However, the SIEM (Wazuh) absolutely needs a static IP address so that the client agent's can automatically connect to it. Therefore, the two playbooks are necessary. The first one, wazuh-server-playbook-1.yml which is mostly based on rocky-playbook.yml, covers the basic provisioning as discussed in Milestone 7, and the second one, wazuh-server-playbook-2.yml, handles the installation and setup of the Wazuh server itself.
+Early on, I made the decision that the Wazuh SIEM server needed to be provisioned from the ubuntu.server.base image in two stages. The reason for this is something I discovered in [Milestone 7](https://github.com/jacobwilliams100/sys-480/wiki/Milestone-7-%E2%80%90-Deploying-&-Post-Provisioning-of-BlueX-Linux-Servers). If you change a VM's IP address while Ansible is running, the loss of the old address results in the Ansible connection being cutoff, without any immediate ability to reconnect. However, the SIEM (Wazuh) absolutely needs a static IP address so that the client agent's can automatically connect to it. Therefore, the two playbooks are necessary. The first one, [wazuh-server-playbook-1.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/wazuh-server-playbook-1.yml) which is mostly based on rocky-playbook.yml, covers the basic provisioning as discussed in Milestone 7, and the second one, [wazuh-server-playbook-2.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/wazuh-server-playbook-2.yml), handles the installation and setup of the Wazuh server itself.
 
-wazuh-server-playbook-1.yml
+**[wazuh-server-playbook-1.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/wazuh-server-playbook-1.yml)**
 
 ![image](https://github.com/user-attachments/assets/866ededa-231d-495f-a541-476c1cc33fd2)
 
-wazuh-server-playbook-2.yml is all new stuff. It starts by updating its repos for Aptitude. Then it uses Aptitude to download and install the Wazuh server dependencies curl, gnupg, and apt-transport-https. It downloads the install script for Wazuh server and runs it. It displays the result of the installation to the user, and then it changes the Wazuh admin password to one defined in wazuh-server-inventory.yml.
+wazuh-server-playbook-2.yml is all new stuff. It starts by updating its repos for Aptitude. Then it uses Aptitude to download and install the Wazuh server dependencies curl, gnupg, and apt-transport-https. It downloads the install script for Wazuh server and runs it. It displays the result of the installation to the user, and then it changes the Wazuh admin password to one defined in [wazuh-server-inventory.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/inventories/wazuh-server-inventory.yml).
 
 ![image](https://github.com/user-attachments/assets/e1332b85-4c24-4d1c-8a74-a9865b6bfed8)
 
-Both of these stages deploy variables defined in the new inventory file for this milestone, [wazuh-server-inventory.yml]
+Both of these stages deploy variables defined in the new inventory file for this milestone, [wazuh-server-inventory.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/inventories/wazuh-server-inventory.yml)
 
 (This file will also be very relevant in the next step)
 
@@ -52,6 +52,8 @@ The first logon will look like this, just wait for it.
 
 # Deploying Wazuh Agents
 
+Because I already had five linux servers deployed and provisioned from Milestone 7, I decided to use Ansible to deploy agents to all five of them (Rocky1-3, Ubuntu 1&2)
+
 Go to Agents->Deploy, and choose the options for the target system's OS, the wazuh server's IP address (10.0.5.20 in this case), default group is fine. It will dynamically generate commands for setting up the Wazuh agent on the target system. This is what it looks like for the Rocky VMs:
 
 ![image](https://github.com/user-attachments/assets/2273b80d-a41b-41b5-a06b-946f12ea10ff)
@@ -69,3 +71,32 @@ We use these commands to craft another playbook, [wazuh-agent-playbook.yml](http
 Essentially, we just run these commands through the ```ansible.builtin.shell```. In this case, the most straightforward approach ended up being the best.
 
 ![image](https://github.com/user-attachments/assets/4e4d6ac7-1ff0-4fef-bdf9-852798ce3493)
+
+This playbook will automatically deploy Wazuh agents to Rocky1-3 and Ubuntu1&2 separately. A successful run should look like this:
+
+![image](https://github.com/user-attachments/assets/f91efe41-81c4-49aa-9b95-44abda1dd084)
+
+![image](https://github.com/user-attachments/assets/25d753d6-ba73-485d-b40c-aa2d39b9c345)
+
+Now, back in the web interface, we can see that agents from all five Linux hosts registered with the server automatically.
+
+![image](https://github.com/user-attachments/assets/2536b539-d92e-43dc-bac8-caa97f87582e)
+
+### Testing
+
+We run a test against ```rocky-1```, trying to SSH into it as a user that doesn't exist
+
+![image](https://github.com/user-attachments/assets/8b195baa-336e-4a5e-a2ea-85d6971b82c5)
+
+And we see an alert appears in Wazuh's Security Events screen, saying ```sshd: Attempt to login using a non-existent user```
+
+![image](https://github.com/user-attachments/assets/d1bc6295-8d44-47d4-8312-e90e6c5409cb)
+
+We repeat the test against an Ubuntu host
+
+![image](https://github.com/user-attachments/assets/ca003635-670e-4610-be4c-15bdc3ae8945)
+
+
+# Reflection
+
+This lab was a real challenge. Even with my previous experience with Wazuh, getting the playbook to run correctly was fraught with errors that required significant time spent troubleshooting. To start, I was originally trying to set up Wazuh server on a dynamic IP, which is not a good practice because the agents need to always connect to the same IP, which created the need for the 2-stage deployment. A bunch of tasks would not succeed until I enabled sudo with the ```become: true``` line. I encountered numerous syntax errors due to incorrect placement of variables in the inventory file. The Wazuh server install script would not run until I made it ignore compatibility checks with the ```-i``` flag. The password requirements for Wazuh server also introduced some challenges, because I kept trying to use passwords with ```@``` or ```%``` which are not allowed characters for some reason. Lastly, making the agent deployment simultaneously compatible with Rocky and Ubuntu was a bit of a challenge. In spite of everything, I am very satisfied with the SIEM system I deployed, and I definitely improved my Ansible skills in the process.
