@@ -19,9 +19,11 @@ I started by using my 480-utils function to create a new server, ```Ubuntu-wazuh
 Early on, I made the decision that the Wazuh SIEM server needed to be provisioned from the ubuntu.server.base image in two stages. The reason for this is something I discovered in [Milestone 7]. If you change a VM's IP address while Ansible is running, the loss of the old address results in the Ansible connection being cutoff, without any immediate ability to reconnect. However, the SIEM (Wazuh) absolutely needs a static IP address so that the client agent's can automatically connect to it. Therefore, the two playbooks are necessary. The first one, wazuh-server-playbook-1.yml which is mostly based on rocky-playbook.yml, covers the basic provisioning as discussed in Milestone 7, and the second one, wazuh-server-playbook-2.yml, handles the installation and setup of the Wazuh server itself.
 
 wazuh-server-playbook-1.yml
+
 ![image](https://github.com/user-attachments/assets/866ededa-231d-495f-a541-476c1cc33fd2)
 
-wazuh-server-playbook-2.yml
+wazuh-server-playbook-2.yml is all new stuff. It starts by updating its repos for Aptitude. Then it uses Aptitude to download and install the Wazuh server dependencies curl, gnupg, and apt-transport-https. It downloads the install script for Wazuh server and runs it. It displays the result of the installation to the user, and then it changes the Wazuh admin password to one defined in wazuh-server-inventory.yml.
+
 ![image](https://github.com/user-attachments/assets/e1332b85-4c24-4d1c-8a74-a9865b6bfed8)
 
 Both of these stages deploy variables defined in the new inventory file for this milestone, [wazuh-server-inventory.yml]
@@ -29,6 +31,12 @@ Both of these stages deploy variables defined in the new inventory file for this
 (This file will also be very relevant in the next step)
 
 ![image](https://github.com/user-attachments/assets/612c8a38-1ff2-416e-8f91-73c3ce4a3310)
+
+Then, using 480-utils, I spun up a quick temporary clone of xubuntu.base called ```wazuh-gui-tester``` simply to access the Wazuh web interface using a graphical web browser.
+
+![image](https://github.com/user-attachments/assets/f4b6a0a9-2ad2-4374-93f6-ea3fd390828b)
+
+
 
 Both of these
 
