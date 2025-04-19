@@ -42,8 +42,25 @@ Both of these functions were added on to **480-utils.psm1** to allow it to do th
 
 ![image](https://github.com/user-attachments/assets/b1553757-b592-48ea-802e-dabe90ca4582)
 
+SSH'ing into **deployer@10.0.5.5**, we can verify the changes
+
 ![image](https://github.com/user-attachments/assets/57673785-30cb-4be8-a29f-2e2aeda5d026)
 
 # 9.2 ADDS Deployment over Ansible
+
+For this part of the assignment, I created a set of Ansible playbooks to complete the following tasks:
+* Set the local Administrator password
+* Set the hostname
+  * (followed by reboot)
+* Install Active Directory and Create a new AD Forest and Domain
+  * (followed by reboot)
+* Create The Following OU Structure in AD:
+  
+* blue10:
+  * Accounts
+    * Groups
+  * Computers
+    * Servers
+    * Workstations
 
 # Reflection
