@@ -14,9 +14,6 @@ We will be using 480-utils to create a new Windows Server 2019 VM which will be 
 
 ![image](https://github.com/user-attachments/assets/42392614-217d-42e8-837e-d4a5b2ae7370)
 
-Next, we have to quickly console-in to DC-BLUE10 and set up the initial administrator account
-
-![image](https://github.com/user-attachments/assets/8dd7b837-12cf-4810-9342-5867d1eca300)
 
 After this, it has been properly deployed, so now we can begin writing option 7 for our 480-utils script, **change VM IP (Windows)**
 
@@ -39,13 +36,13 @@ Both of these functions were added on to **480-utils.psm1** to allow it to do th
   * Internet gateway address
   * DNS server address
 
-### Successful run
+### Successful run (using **deployer** user from setup)
 
-![image](https://github.com/user-attachments/assets/331ed3e0-a1ff-46aa-a296-5f2d67b9cd97)
+![image](https://github.com/user-attachments/assets/06ca073c-6c55-4c80-a4d7-a228ba42b2de)
 
-![image](https://github.com/user-attachments/assets/7ece3e89-3d56-43d3-a776-aab56d9721f6)
+![image](https://github.com/user-attachments/assets/b1553757-b592-48ea-802e-dabe90ca4582)
 
-![image](https://github.com/user-attachments/assets/bf116c4b-4bfd-4c8f-b54d-d827358ad4b4)
+![image](https://github.com/user-attachments/assets/57673785-30cb-4be8-a29f-2e2aeda5d026)
 
 # 9.2 ADDS Deployment over Ansible
 
