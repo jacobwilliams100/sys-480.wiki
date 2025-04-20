@@ -63,4 +63,30 @@ For this part of the assignment, I created a set of Ansible playbooks to complet
     * Servers
     * Workstations
 
+This involved the development of a 3-stage playboook, with one inventory file:
+
+* [windows-playbook-1.yml]()
+  * Sets local admin password
+  * Sets hostname to variable from [windows.yml] inventory if it hasn't been changed already
+  * Displays results from both operations so success/failure can be verified.
+  * Reboots the VM (required after hostname change)
+
+* [windows-playbook-2.yml]()
+  * Installs Active Directory Domain Services
+  * Creates AD forest (taking domain name and NetBIOS name from **windows.yml**
+  * Displays results from both operations so success/failure can be verified.
+  * Reboots the VM (required after Domain setup)
+
+* [windows-playbook-3.yml]()
+  * Sets up DNS Forwarder (with success/failure results displayed)
+  * Creates every OU specified earlier
+  * Verifies that each OU was created
+
+## Running Playbooks
+
+Successful results from running the three playbooks should look like this:
+
+
+
+
 # Reflection
