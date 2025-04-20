@@ -65,28 +65,61 @@ For this part of the assignment, I created a set of Ansible playbooks to complet
 
 This involved the development of a 3-stage playboook, with one inventory file:
 
-* [windows-playbook-1.yml]()
+* [windows-playbook-1.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/windows-playbook-1.yml)
   * Sets local admin password
   * Sets hostname to variable from [windows.yml] inventory if it hasn't been changed already
   * Displays results from both operations so success/failure can be verified.
   * Reboots the VM (required after hostname change)
 
-* [windows-playbook-2.yml]()
+* [windows-playbook-2.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/windows-playbook-2.yml)
   * Installs Active Directory Domain Services
   * Creates AD forest (taking domain name and NetBIOS name from **windows.yml**
   * Displays results from both operations so success/failure can be verified.
   * Reboots the VM (required after Domain setup)
 
-* [windows-playbook-3.yml]()
+* [windows-playbook-3.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/windows-playbook-3.yml)
   * Sets up DNS Forwarder (with success/failure results displayed)
   * Creates every OU specified earlier
   * Verifies that each OU was created
+
+* And the inventory file, [windows.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/inventories/windows.yml) which defines connection details and some variables for setting up hostname, directory details, DNS Forwarding, and OU details.
 
 ## Running Playbooks
 
 Successful results from running the three playbooks should look like this:
 
+### windows-playbook-1.yml
 
+![image](https://github.com/user-attachments/assets/0ecd3e68-6e30-49cc-9c3c-1555ea286d23)
 
+### windows-playbook-2.yml
+
+![image](https://github.com/user-attachments/assets/2c41d80e-c093-4771-ac73-a5b7e6df4271)
+
+### windows-playbook-3.yml
+
+![image](https://github.com/user-attachments/assets/94db9a53-8869-4906-8949-8d418ce0a74d)
+
+## SSH verification
+
+SSH into the DC-BLUE10 with ```ssh Administrator@10.0.5.5``` and run the following commands to confirm eveyrhting worked:
+
+```hostname```
+
+```whoami```
+
+```Get-ADGroupMember -Identity "Domain Admins"```
+
+```Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE10,DC=blue10,DC=local' | Format-Table Name```
+
+![image](https://github.com/user-attachments/assets/fcb18822-70a5-4d79-9444-6efaefa95ce3)
+
+## Server Manager Verification
+
+If you console-in to DC-BLUE10 and open **Server Manager->Active Directory Users and Computers** you can see the OU structure
+
+![image](https://github.com/user-attachments/assets/96cd1844-9bf2-4198-982b-80320bf73c93)
 
 # Reflection
+
+This lab was more challenging than I expected. The creation of the new Handle-SetWindowsIP and Set-WindowsIP functions needed a creative approach of dynamically creating and then running a PowerShell script to configure the network settings. Then, for ADDS deployment, I spent a while trying to use Windows-specific Ansible modules such as WinRM, win_domain, and win_hostname, but they were causing me headaches and I realized I could just push PowerShell commands through Ansible to the VM. Since I had done most of these tasks using PowerShell before, I found this to be the most straightforward, practical way of deploying the domain. I also had a lot of trouble getting Ansible to resume commands after the two reboots necessary (after changing hostname and after creating the AD domain) so I decided the best approach was the one I used in Milestone 8, to simply stage deployment into multiple playbooks. I see no issue with this; if one wanted to do everything in one command, they could run the three playbooks in one Linux commands separated with "&&", and with suitable pauses between playbooks. Despite the difficulties, this lab helped me continue to hone my ansible skills, and I gained proficiency in automating Active Directory deployment.
