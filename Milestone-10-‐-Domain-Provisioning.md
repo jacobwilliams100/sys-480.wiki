@@ -42,3 +42,56 @@ Then we use **480-utils** again to **Power-On** and give it a **static IP** (I c
 
 
 # 10.3 Windows 10
+
+## Deploy a Windows 10 Workstation
+
+Since only one is necessary, I just installed a single VM normally.
+
+I started by uploading the Windows 10 ISO to my ESXi ISO datastore
+
+![image](https://github.com/user-attachments/assets/d6f65d33-28fd-4520-b19e-d9f9c207ed4f)
+
+Then we create a VM for it, still in ESXi.
+
+![image](https://github.com/user-attachments/assets/f7cb4c0f-74c1-4e1b-b238-668d7e2ceebc)
+
+* 4 VCPU
+* 4GB RAM
+* 60 GB storage (thin provision!)
+* BLUE10-LAN network
+
+![image](https://github.com/user-attachments/assets/fa12f564-afcb-4c43-8297-727095830d02)
+
+Then use **480-utils** to **power it on**
+
+![image](https://github.com/user-attachments/assets/dcad62b0-3e97-4ff0-ab99-6f5b7f38acff)
+
+Use the console to go through setup, leaving things default and creating a **deployer** user
+
+Make sure to pick **Windows 10 Pro** because you need a version that can join a domain.
+
+![image](https://github.com/user-attachments/assets/6aaf9751-3f36-4cce-aabf-05cb4eadc62a)
+
+![image](https://github.com/user-attachments/assets/96b39da6-d8c7-4300-92f3-2773b1b41c9d)
+
+Create an **Offline Account** called **deployer**
+
+Install OpenSSH server, allow through firewall, start and enable service
+
+![image](https://github.com/user-attachments/assets/27519d39-5007-4be8-9f85-9ef2e5f4b9af)
+
+![image](https://github.com/user-attachments/assets/0ad3b052-ecff-410c-a4df-684c32d3d718)
+
+![image](https://github.com/user-attachments/assets/4e12374a-0a7f-438f-9d1c-d6537344a055)
+
+Then install VMWare Tools (should improve performance massively)
+
+![image](https://github.com/user-attachments/assets/fe7d4d5a-a47b-46cd-946b-2c21bf56fc35)
+
+![image](https://github.com/user-attachments/assets/214e2dab-ecdf-47d3-8bad-e6c76d90d5ec)
+
+Feel free to restart afterwards.
+
+You should now be able to SSH into The Windows 10 VM via its DHCP address.
+
+![image](https://github.com/user-attachments/assets/91fbc5af-7225-42bc-acaf-3b4fa4c4a600)
