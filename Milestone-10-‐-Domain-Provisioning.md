@@ -95,3 +95,28 @@ Feel free to restart afterwards.
 You should now be able to SSH into The Windows 10 VM via its DHCP address.
 
 ![image](https://github.com/user-attachments/assets/91fbc5af-7225-42bc-acaf-3b4fa4c4a600)
+
+Lastly, you need to install WinRM for Ansible to be able to interact with the computer. Run these commands (through PowerShell) to install WinRM:
+
+```
+Set-NetConnectionProfile -NetworkCategory Private
+
+Enable-PSRemoting -Force
+
+Set-Item -Path WSMan:\localhost\Service\AllowUnencrypted -Value $true
+
+Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
+
+Set-Item -Path WSMan:\localhost\Client\TrustedHosts -Value "*" -Force
+
+Set-Service WinRM -StartupType Automatic
+
+Restart-Service WinRM
+
+winrm get winrm/config
+
+```
+
+## Windows 10 playbook
+
+We will create one final playbook,
