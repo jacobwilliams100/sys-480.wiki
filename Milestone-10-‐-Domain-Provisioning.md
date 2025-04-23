@@ -8,7 +8,7 @@ I created a file, [characters.csv] with a list of a bit over 100 animated TV cha
 
 ## windows-playbook-4.yml
 
-Then, I built another ansible playbook, [windows-playbook-4.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/windows-playbook-4.yml) (using inventory [windows.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/windows-playbook-4.yml) to complete the following tasks, in-order:
+Then, I built another ansible playbook, [windows-playbook-4.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/windows-playbook-4.yml) (using inventory [windows.yml](https://github.com/jacobwilliams100/sys-480/blob/main/ansible/windows-playbook-4.yml)) to complete the following tasks, in-order:
 * Reads the CSV File
 * Disregard the first (header) line
 * Parse the file for a list of unique groups (studios) in the file
