@@ -41,6 +41,8 @@ Then we use **480-utils** again to **Power-On** and give it a **static IP** (I c
 ![image](https://github.com/user-attachments/assets/739fdf67-10aa-46ba-b740-85efd7ee8e4d)
 
 
+
+
 # 10.3 Windows 10
 
 ## Deploy a Windows 10 Workstation
